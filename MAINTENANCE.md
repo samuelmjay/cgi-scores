@@ -16,7 +16,7 @@ On a phone, the page installs from Share, Add to Home Screen.
 | `data/config.json` | Season, `schedule`, meet list, clubs, watch list, collection settings | Only the season, schedule, watch list and settings |
 | `data/meets/*.json`, `data/scores.json`, `data/state.json` | Collected data | No |
 | `tools/collect.py` | The collector. Python standard library only | When the source changes |
-| `index.html`, `manifest.webmanifest`, `icons/` | The app. No build step, no libraries | For new features |
+| `index.html`, `manifest.webmanifest`, `icons/`, `fonts/` | The app. Design: Floor, chosen Dec 29, 2026. No build step, no libraries | For new features |
 | `tests/fall-2026/` | Ten meets read and totalled by hand, used to prove the collector right | No |
 
 ## Start of each season (August)
