@@ -1,0 +1,410 @@
+{
+  "season": "2026-27",
+  "gym": {
+    "code": "CGI",
+    "name": "Colorado Gymnastics Institute"
+  },
+  "levels": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "events": [
+    {
+      "key": "vt",
+      "name": "Vault"
+    },
+    {
+      "key": "ub",
+      "name": "Bars"
+    },
+    {
+      "key": "bb",
+      "name": "Beam"
+    },
+    {
+      "key": "fx",
+      "name": "Floor"
+    }
+  ],
+  "meets": [
+    {
+      "id": "autumn-gold-2026",
+      "name": "2026 Autumn Gold Invitational",
+      "short": "Autumn Gold",
+      "day": "Sep 12",
+      "dates": "Sep 12–13, 2026",
+      "place": "hosted by Premier Gymnastics of the Rockies",
+      "source": "MyMeetScores",
+      "url": "https://mymeetscores.com/meet-results.php?id=96406",
+      "source_id": 96406,
+      "full": true
+    },
+    {
+      "id": "golden-fall-2026",
+      "name": "Golden Fall Invitational",
+      "short": "Golden Fall",
+      "day": "Sep 18",
+      "dates": "Sep 18–21, 2026",
+      "place": "Denver, CO",
+      "source": "MyMeetScores",
+      "url": "https://mymeetscores.com/meet-results.php?id=96387",
+      "source_id": 96387,
+      "full": true
+    },
+    {
+      "id": "judges-cup-2026",
+      "name": "2026 Colorado Judges Cup",
+      "short": "Judges Cup",
+      "day": "Sep 25",
+      "dates": "Sep 25–27, 2026",
+      "place": "Denver, CO",
+      "source": "MyMeetScores",
+      "url": "https://mymeetscores.com/meet-results.php?id=97233",
+      "source_id": 97233,
+      "full": true
+    },
+    {
+      "id": "aerials-fall-2026",
+      "name": "Aerials Fall Festival 2026",
+      "short": "Aerials Fall Festival",
+      "day": "Oct 1",
+      "dates": "Oct 1–5, 2026",
+      "place": "Colorado Springs, CO",
+      "source": "MyMeetScores",
+      "url": "https://mymeetscores.com/meet-results.php?id=96436",
+      "source_id": 96436,
+      "full": true
+    },
+    {
+      "id": "peak-fall-2026",
+      "name": "2026 Peak Fall Spectacular",
+      "short": "Peak Fall Spectacular",
+      "day": "Oct 9",
+      "dates": "Oct 9–11, 2026",
+      "place": "Highlands Ranch, CO",
+      "source": "MyMeetScores",
+      "url": "https://mymeetscores.com/meet-results.php?id=96418",
+      "source_id": 96418,
+      "full": true
+    },
+    {
+      "id": "pink-ribbon-2026",
+      "name": "Pink Ribbon Invitational",
+      "short": "Pink Ribbon",
+      "day": "Oct 16",
+      "dates": "Oct 16–18, 2026",
+      "place": "Lakewood, CO",
+      "source": "MyMeetScores",
+      "url": "https://mymeetscores.com/meet-results.php?id=96575",
+      "source_id": 96575,
+      "full": true
+    },
+    {
+      "id": "haunted-heights-2026",
+      "name": "Haunted Heights Invitational",
+      "short": "Haunted Heights",
+      "day": "Oct 23",
+      "dates": "Oct 23–25, 2026",
+      "place": "Wheat Ridge, CO",
+      "source": "MyMeetScores",
+      "url": "https://mymeetscores.com/meet-results.php?id=96955",
+      "source_id": 96955,
+      "full": true
+    },
+    {
+      "id": "monster-mash-2026",
+      "name": "Active Athletics Monster Mash 2026",
+      "short": "Monster Mash",
+      "day": "Oct 30",
+      "dates": "Oct 30 – Nov 1, 2026",
+      "place": "Littleton, CO",
+      "source": "MyMeetScores",
+      "url": "https://mymeetscores.com/meet-results.php?id=96723",
+      "source_id": 96723,
+      "full": true
+    },
+    {
+      "id": "autumn-2026",
+      "name": "2026 CGI Autumn Classic",
+      "short": "Autumn Classic",
+      "dates": "Nov 5–8, 2026",
+      "place": "Aurora, CO",
+      "source": "MyMeetScores",
+      "url": "https://mymeetscores.com/meet-results.php?id=96426",
+      "day": "Nov 5",
+      "source_id": 96426,
+      "full": true
+    },
+    {
+      "id": "state-2026",
+      "name": "2026 Colorado Levels 2-5 State Championships",
+      "short": "State",
+      "dates": "Nov 20, 2026",
+      "place": "Loveland, CO",
+      "source": "MyMeetScores",
+      "url": "https://mymeetscores.com/meet-results.php?id=98530",
+      "day": "Nov 20",
+      "source_id": 98530,
+      "full": true
+    },
+    {
+      "id": "2026-cgi-mobility-meet-for-2027-season-98992",
+      "name": "2026 CGI Mobility meet for 2027 Season",
+      "short": "CGI Mobility Meet",
+      "day": "Dec 9",
+      "dates": "Dec 9–13, 2026",
+      "place": "Aurora, CO",
+      "source": "MyMeetScores",
+      "url": "https://mymeetscores.com/meet-results.php?id=98992",
+      "source_id": 98992,
+      "start": "2026-12-09",
+      "full": true
+    }
+  ],
+  "clubs": {
+    "0": "RGA",
+    "1000002760": "Premier East",
+    "1000002837": "Resilience Gymnastics Academy",
+    "1008231": "Rock",
+    "1008342": "Precizion 509",
+    "1008700": "Momentum",
+    "1008721": "Gymtegrity",
+    "1009038": "Incline Gymnastics Training Center",
+    "156393": "5280 Gymnastics",
+    "198178": "SunDance Gymnastics",
+    "23690": "Stars National Gymnastics Village",
+    "23908": "Vail Recreation District",
+    "24124": "Premier Gymnastics of the Rockies",
+    "24335": "Dardano’s School of Gymnastics",
+    "24955": "Peak Athletics Plus",
+    "250733": "Castle Rock School of Gymnastics",
+    "25382": "Aspen Gymnastics",
+    "25387": "Colorado Aerials Gymnastics Center",
+    "25526": "JET Kids",
+    "25978": "University of Denver Youth Gymnastics",
+    "266210": "Excel Gymnastics of Steamboat",
+    "32477": "Active Athletics",
+    "337833": "Adrenaline Gymnastics Academy",
+    "387275": "Kinetic Gymnastics",
+    "931919": "Ignite Gymnastics",
+    "CGI": "CGI"
+  },
+  "source": {
+    "name": "MyMeetScores",
+    "base": "https://mymeetscores.com",
+    "team_id": 23647,
+    "states": [
+      "CO"
+    ],
+    "watch_names": [
+      "Grit Classic",
+      "Kupets",
+      "Region 4",
+      "Western Championship"
+    ],
+    "watch_ids": [],
+    "season_start": "2026-08-01",
+    "recheck_days": 14,
+    "max_pages_per_run": 12,
+    "seconds_between_pages": 10,
+    "hide": []
+  },
+  "updated": "2026-12-29",
+  "schedule": [
+    {
+      "name": "Sweetheart Invitational",
+      "match": "Sweetheart",
+      "tz": "America/Denver",
+      "start": "2027-01-08",
+      "end": "2027-01-10",
+      "place": "Loveland, CO",
+      "levels": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "name": "Pikes Peak Cup",
+      "match": "Pikes Peak Cup",
+      "tz": "America/Denver",
+      "start": "2027-01-21",
+      "end": "2027-01-24",
+      "place": "The Broadmoor, Colorado Springs, CO",
+      "levels": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "name": "Denver Winterfest Classic",
+      "match": "Winterfest",
+      "tz": "America/Denver",
+      "start": "2027-01-29",
+      "end": "2027-01-31",
+      "place": "University of Denver",
+      "levels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "sessions": [
+        [
+          "2027-01-29T08:30",
+          "2027-01-29T11:45",
+          "Level 8"
+        ],
+        [
+          "2027-01-29T12:15",
+          "2027-01-29T15:15",
+          "Level 9"
+        ],
+        [
+          "2027-01-29T16:15",
+          "2027-01-29T19:45",
+          "Level 10"
+        ],
+        [
+          "2027-01-30T08:00",
+          "2027-01-30T11:00",
+          "Levels 2 and 3"
+        ],
+        [
+          "2027-01-30T08:00",
+          "2027-01-30T10:45",
+          "Level 9"
+        ],
+        [
+          "2027-01-30T11:30",
+          "2027-01-30T14:30",
+          "Levels 4 and 5"
+        ],
+        [
+          "2027-01-31T08:00",
+          "2027-01-31T11:30",
+          "Level 8"
+        ],
+        [
+          "2027-01-31T11:45",
+          "2027-01-31T15:15",
+          "Level 7"
+        ],
+        [
+          "2027-01-31T15:30",
+          "2027-01-31T18:15",
+          "Level 6"
+        ]
+      ]
+    },
+    {
+      "name": "Miami Grit Classic",
+      "match": "Grit Classic",
+      "tz": "America/New_York",
+      "start": "2027-02-12",
+      "end": "2027-02-15",
+      "place": "Miami, FL",
+      "levels": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "name": "Courtney Kupets Pink Invitational",
+      "match": "Kupets",
+      "tz": "America/New_York",
+      "start": "2027-03-05",
+      "end": "2027-03-07",
+      "place": "Savannah, GA",
+      "levels": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "name": "Colorado State Championships",
+      "match": "State",
+      "tz": "America/Denver",
+      "start": "2027-03-19",
+      "end": "2027-03-21",
+      "place": "Denver area",
+      "levels": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "name": "Level 9 and 10 Regionals",
+      "match": "Region",
+      "tz": "America/Chicago",
+      "start": "2027-04-08",
+      "end": "2027-04-11",
+      "place": "Kansas City, KS",
+      "levels": [
+        9,
+        10
+      ]
+    },
+    {
+      "name": "Level 6, 7 and 8 Regionals",
+      "match": "Region",
+      "tz": "America/Denver",
+      "start": "2027-04-16",
+      "end": "2027-04-18",
+      "place": "To be announced",
+      "levels": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "name": "Level 9 Western Championships",
+      "match": "Western",
+      "tz": "America/Chicago",
+      "start": "2027-05-06",
+      "end": "2027-05-09",
+      "place": "Galveston, TX",
+      "levels": [
+        9
+      ]
+    },
+    {
+      "name": "Level 10 National Championships",
+      "match": "National",
+      "tz": "America/Denver",
+      "start": "2027-05-14",
+      "end": "2027-05-16",
+      "place": "To be announced",
+      "levels": [
+        10
+      ]
+    }
+  ]
+}

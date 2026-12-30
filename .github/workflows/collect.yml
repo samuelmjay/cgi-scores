@@ -1,0 +1,72 @@
+name: Collect meet scores
+on:
+  schedule:
+    - cron: "17 14 * * *"   # about 7:17 am in Denver (8:17 am in summer)
+    - cron: "17 4 * * *"    # about 9:17 pm in Denver (10:17 pm in summer)
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Re-read every meet already loaded
+        type: boolean
+        default: false
+      live:
+        description: Wait for the next session, then read only the meets under way
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: [index.html, manifest.webmanifest, "icons/**", data/config.json, data/scores.json, .github/workflows/collect.yml]
+permissions:
+  contents: write
+  actions: write
+  pages: write
+  id-token: write
+concurrency: collect
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    env:
+      TZ: America/Denver
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the session, or for the next 5-minute mark
+        if: inputs.live
+        run: |
+          W=$(python3 tools/collect.py --wait)
+          if [ "${W:-0}" -gt 0 ]; then sleep $(( (W > 330 ? 330 : W) * 60 )); else sleep $(( 300 - $(date +%s) % 300 )); fi
+          git pull -q
+      - name: Collect
+        if: github.event_name != 'push'
+        run: python3 tools/collect.py ${{ inputs.live && '--live' || inputs.all && '--all' || '' }}
+      - name: Check
+        run: python3 -m unittest discover tests
+      - name: Save
+        run: |
+          git config user.name "score collector"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Update meet scores"
+          git push
+      # Publish the app: only the page and its two data files, nothing else in this repository.
+      - name: Gather the site
+        run: |
+          mkdir -p site/data
+          cp -r index.html manifest.webmanifest icons site/
+          cp data/config.json data/scores.json site/data/
+          printf '<!doctype html><title>Not found</title>Not found\n' > site/404.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: publish
+        uses: actions/deploy-pages@v4
+      # Meet days: each run starts the next, because GitHub's own timer is often late.
+      - name: Keep going while a session is on or coming up
+        if: always() && github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: if [ -n "$(python3 tools/collect.py --wait)" ]; then gh workflow run collect.yml -f live=true; fi

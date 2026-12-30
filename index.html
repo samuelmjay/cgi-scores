@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CGI Meet Scores</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CGI Scores"><meta name="theme-color" content="#121512">
+<meta name="claude:search" content="A phone-first gymnastics scoring app for one gym. Shows meet leaderboards by session, level and division, lets a parent star the athletes they follow, replays a finished meet as if it were live, and has a season view of all-around, vault, bars, beam and floor. Cobalt blue and white scoreboard look. Also known as a live scoring tracker or gymnastics leaderboard.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e110e);--ink:light-dark(#121512,#f2f6f0);--soft:light-dark(#565f55,#adb8aa);--line:light-dark(#dde3da,#2b332a);
+--mat:light-dark(#23760f,#2a7f16);--tint:light-dark(#ecf6e8,#18261a);--link:light-dark(#23760f,#7fd967);--hot:light-dark(#d4321a,#ff8469);--hotbg:light-dark(#d4321a,#c42d16);--card:light-dark(#fff,#151a15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Sofia Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.in{max-width:760px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+header{background:#121512;color:#fff;border-bottom:4px solid #3fae24;padding-block:calc(14px + env(safe-area-inset-top,0px)) 14px}
+.brand{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center}.brand img{width:64px;height:64px;border-radius:14px;display:block}
+h1{font:800 30px/1.05 "Sofia Sans Condensed",sans-serif;margin:0;text-wrap:balance}
+h2{font:800 26px/1.1 "Sofia Sans Condensed",sans-serif;margin:28px 0 6px}
+h3{font:700 17px/1.3 "Sofia Sans",sans-serif;margin:0}
+p{margin:6px 0;max-width:62ch}.soft{color:var(--soft)}header p{color:#cdd6ca}
+.num{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
+button,select,input{font:600 16px "Sofia Sans",sans-serif;color:inherit;min-height:44px}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+header :focus-visible{outline-color:#fff}
+.live{display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.live button{background:#fff;color:#121512;border-radius:8px;padding:0 18px}
+.bar{height:6px;background:#ffffff40;border-radius:3px;flex:1 1 120px;overflow:hidden}.bar i{display:block;height:100%;background:#5fd042;width:0}
+.seg{display:flex;gap:8px;overflow-x:auto;padding-block:6px;scrollbar-width:none}
+.seg button{flex:none;border:1.5px solid var(--line);border-radius:8px;padding:0 14px;background:var(--card)}
+.seg button[aria-pressed=true]{background:var(--mat);border-color:var(--mat);color:#fff}
+.tools{padding-block:8px;border-bottom:1px solid var(--line)}
+.feed{background:var(--tint);border-radius:10px;padding:10px 14px;margin-top:12px;min-height:44px}
+ol,ul{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:34px 1fr auto 44px;gap:4px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .rk{font-size:22px;text-align:center}.row .aa{font-size:28px;line-height:1}
+.row.us{background:var(--tint);margin-inline:-10px;padding-inline:10px}
+.row .ev{grid-column:2/-1}
+.club{font-size:14px;color:var(--soft)}
+.ev{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:14px;color:var(--soft)}
+.ev b{display:block;font-size:19px;line-height:1.15;color:var(--ink)}.ev .on b,.ev .new b{color:var(--hot)}
+.star{width:44px;font-size:0}.star svg{width:26px;height:26px;fill:none;stroke:var(--soft);stroke-width:1.8}.star[aria-pressed=true] svg{fill:var(--hot);stroke:var(--hot)}
+.badge{font-size:13px;font-weight:700;color:var(--link)}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:3}
+nav .in{display:grid;grid-template-columns:repeat(4,1fr);padding-inline:6px}
+nav a{display:grid;justify-items:center;gap:2px;padding:10px 0;color:var(--soft);text-decoration:none;font-size:14px;font-weight:600}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+nav a[aria-current]{color:var(--link)}
+.card{border-bottom:1px solid var(--line);padding:16px 0}
+.card .top{display:grid;grid-template-columns:1fr auto 44px;gap:10px;align-items:center;margin-bottom:8px}.card .aa{font-size:40px;line-height:1}
+select,input[type=search]{width:100%;border:1.5px solid var(--line);border-radius:8px;background:var(--card);padding:0 12px}
+label{display:block;font-weight:600;margin-top:16px}
+.note{border:1.5px dashed var(--hot);border-radius:10px;padding:10px 14px;margin-top:14px}
+.delta{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin-top:10px}.delta .num{font-size:52px;line-height:1}
+#chart{width:100%;height:220px;display:block;margin-top:8px}#chart text{font:600 14px "Sofia Sans",sans-serif;fill:var(--soft)}#chart .v{paint-order:stroke;stroke:var(--bg);stroke-width:6px;font:800 17px "Sofia Sans Condensed",sans-serif;fill:var(--ink)}
+.prog{width:100%;text-align:left;display:grid;grid-template-columns:86px 1fr 1fr 64px;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:10px 8px}
+.prog[aria-pressed=true]{background:var(--tint)}.prog .num{font-size:21px}.prog small{display:block;font-size:13px;color:var(--soft);font-weight:400}
+.avg{display:grid;grid-template-columns:60px 1fr 62px;gap:10px;align-items:center;padding:8px 0}.track{position:relative;height:22px;background:var(--tint);border-radius:4px}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--mat);border-radius:4px}.track u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink)}
+dl{margin:0}dt{font-weight:700;margin-top:18px;font-size:18px}dd{margin:2px 0 0}a{color:var(--link)}
+summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--link);cursor:pointer}details li{padding:4px 0}
+[hidden]{display:none!important}
+</style></head><body>
+<header><div class="in"><div class="brand"><img src="icons/icon-192.png" alt="CGI" width="64" height="64"><div><h1 id="mname">Loading the meet…</h1><p id="mmeta"></p></div></div>
+<div class="live" id="livebar"><button id="play">Replay as live</button><div class="bar" role="presentation"><i id="fill"></i></div><span id="stat">Final</span></div></div></header>
+
+<main>
+<section id="v-live">
+  <div class="tools"><div class="in"><label for="mt" style="margin:8px 0 4px">Meet</label><select id="mt"></select><div class="seg" id="sess" aria-label="Session"></div><div class="seg" id="divs" aria-label="Division"></div><div class="seg" id="evs" aria-label="Rank by"></div></div></div>
+  <div class="in"><p class="feed" id="feed" aria-live="polite" hidden></p><h2 id="lh"></h2><p class="soft" id="ls"></p><ol id="board"></ol></div>
+</section>
+<section id="v-following" hidden><div class="in"><h2>Following</h2><p class="soft" id="fs"></p><div id="mine"></div>
+  <label for="q">Find a CGI athlete</label><input type="search" id="q" placeholder="First name or level" autocomplete="off"><ul id="pick"></ul><div id="next"></div></div></section>
+<section id="v-season" hidden><div class="in"><label for="who">Athlete</label><select id="who"></select><div id="sn"></div></div></section>
+<section id="v-sources" hidden><div class="in"><h2>Where the scores come from</h2>
+<dl>
+<dt>MyMeetScores: used here</dt><dd>Its terms call gymnast names and scores factual public information. A small program checks it twice a day for new results from Colorado meets and the CGI travel meets on its list, and checks that every all-around matches its four events.</dd>
+<dt>ScoreCat: needs written permission</dt><dd>It has live scores, but bars automatic collection and republishing without written permission.</dd>
+<dt>MeetScoresOnline: not used</dt><dd>Its site notice prohibits scraping, and real-time results sit behind a paid pass. It has an API, which needs a key from them.</dd></dl>
+<h2>What you are looking at</h2>
+<p>Scores appear after a meet, once the source posts them. They are not live. Each meet shows every division, Levels 2 to 10, that has a CGI athlete in it. The replay uses real final scores in a made-up order.</p>
+<p>Names show a first name and last initial. A dash means no score was posted. At the 2026 fall State meet, the source posted only beam and floor for five CGI Level 3 athletes and nothing for one Level 2 athlete. Missing scores are left out of comparisons instead of counted as zero. A 0.000 at the source is treated the same way, since it usually means the event was not competed. Places are worked out within each division.</p>
+<p>Stars are saved only on this phone or browser.</p><p>This is a free app made by a CGI parent. It is not an official score service. If you want your child left out, ask the parent who shared it with you.</p></div></section>
+</main>
+<nav aria-label="Main"><div class="in">
+<a href="#live"><svg viewBox="0 0 24 24"><path d="M4 20V11h5v9M9.500 20V4h5v16M15 20v-6h5v6M3 20h18"/></svg>Meet</a>
+<a href="#following"><svg viewBox="0 0 24 24"><path d="M12 3l2.700 5.800 6.300.8-4.600 4.400 1.200 6.300L12 17.200 6.400 20.300l1.200-6.300L3 9.600l6.300-.8z"/></svg>Following</a>
+<a href="#season"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg>Season</a>
+<a href="#sources"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.1"/></svg>Sources</a></div></nav>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),f=(x,d=3)=>x==null?'–':x.toFixed(d);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.800 6.300.8-4.600 4.400 1.200 6.300L12 17.200 6.400 20.300l1.200-6.300L3 9.600l6.300-.8z"/></svg>';
+let C,R,meet,stars=new Set(store.get('cgi-stars',[])),st={s:null,d:null,e:'aa'},shown=null,timer=0,last=null,snEv='aa',snWho='';
+const id=r=>[r.n,r.c,r.l].join('|'),EV=()=>C.events,all=()=>[{key:'aa',name:'All-around'},...EV()];
+// During a replay only the scores in `shown` count; otherwise everything does.
+const val=(r,i)=>shown&&r.s===st.s&&r.m===meet.id&&!shown.has(r.i*4+i)?null:r.v[i];
+const total=r=>{const v=EV().map((_,i)=>val(r,i)).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0):null};
+const score=(r,k)=>k==='aa'?total(r):val(r,EV().findIndex(e=>e.key===k));
+const dk=r=>r.l+'|'+r.d,gk=r=>[r.m,r.s,r.l,r.d].join('|'),G=new Map,group=r=>G.get(gk(r));
+function place(r,k){const v=score(r,k);if(v==null)return null;if(!mt(r).full)return k==='aa'?r.p??null:null;const o=group(r).filter(x=>x!==r).map(x=>score(x,k)).filter(x=>x!=null),up=o.filter(x=>x>v+1e-6).length+1;return up+(o.some(x=>Math.abs(x-v)<1e-6)?'T':'')}
+const starBtn=r=>`<button class="star" data-star="${esc(id(r))}" aria-pressed="${stars.has(id(r))}" aria-label="Follow ${esc(r.n)}">${STAR}</button>`;
+const evs=(r,k)=>`<div class="ev">${EV().map((e,i)=>`<span class="${last===r.i*4+i?'new':k===e.key?'on':''}">${e.name}<b class="num">${f(val(r,i))}</b></span>`).join('')}</div>`;
+const chips=(el,list,cur)=>{$(el).innerHTML=list.map(([v,t])=>`<button data-v="${esc(v)}" aria-pressed="${String(v)===String(cur)}">${esc(t)}</button>`).join('')};
+const uniq=a=>[...new Set(a)];
+function board(){
+  $('mt').innerHTML=[...C.meets].reverse().map(m=>`<option value="${esc(m.id)}">${esc(m.short)}, ${esc(m.day)}</option>`).join('');$('mt').value=meet.id;$('divs').hidden=!meet.full;
+  const S=R.filter(r=>r.m===meet.id);
+  chips('sess',uniq(S.map(r=>r.s)).map(s=>[s,`Session ${s}: Level ${uniq(S.filter(r=>r.s===s).map(r=>r.l)).join(', ')}`]),st.s);
+  const Q=S.filter(r=>r.s===st.s),many=uniq(Q.map(r=>r.l)).length>1,D=meet.full?uniq(Q.map(dk)):[];chips('divs',[['cgi','CGI athletes'],...D.map(d=>{const [l,n]=d.split('|');return [d,many?`Level ${l} ${n}`:n]})],st.d);chips('evs',all().map(e=>[e.key,e.name]),st.e);
+  const L=S.filter(r=>r.s===st.s&&(st.d==='cgi'?r.c==='CGI':dk(r)===st.d)).sort((a,b)=>(score(b,st.e)??-1)-(score(a,st.e)??-1)||a.n.localeCompare(b.n));
+  const lv=uniq(L.map(r=>r.l)).join(', ');$('lh').textContent=st.d==='cgi'?`CGI in session ${st.s}`:`Level ${lv} ${st.d.split('|')[1]}`;
+  $('ls').textContent=(st.d==='cgi'?(meet.full?'The number on the left is her place in her own division. ':'CGI athletes only at this meet. The number on the left is her published all-around place in her division. '):`${L.length} athletes, ${L.filter(r=>r.c==='CGI').length} from CGI. `)+(st.e==='aa'?'':'Ranked by '+all().find(e=>e.key===st.e).name.toLowerCase()+'.');
+  $('board').innerHTML=L.map(r=>`<li class="row${r.c==='CGI'&&st.d!=='cgi'?' us':''}"><span class="rk num">${place(r,st.e)??'–'}</span><div><h3>${esc(r.n)}</h3><span class="club">${esc(st.d==='cgi'?`Level ${r.l} ${r.d}`:C.clubs[r.c]??'')}</span></div><span class="aa num">${f(score(r,st.e))}</span>${r.c==='CGI'?starBtn(r):'<span></span>'}${evs(r,st.e)}</li>`).join('');
+}
+// Meets still to come, from the gym's schedule.
+const hr=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),dy=(t,o)=>new Date(t+'T12:00').toLocaleDateString('en-US',o);
+function next(){const t=new Date().toLocaleDateString('sv'),L=(C.schedule||[]).filter(w=>w.end>=t);$('next').innerHTML=L.length?'<h2>Coming up</h2>'+L.map(w=>`<div class="card"><h3>${esc(w.name)}</h3><span class="club">${dy(w.start,{month:'short',day:'numeric'})} to ${dy(w.end,{month:'short',day:'numeric'})}, ${esc(w.place)}. ${w.levels.length>1?`Levels ${w.levels[0]} to ${w.levels.at(-1)}`:`Level ${w.levels[0]}`}.</span>${w.sessions?`<details><summary>CGI session times</summary><ul>${w.sessions.map(([a,b,l])=>`<li><b>${dy(a.slice(0,10),{weekday:'short'})} ${hr(a)} to ${hr(b)}</b> ${esc(l)}</li>`).join('')}</ul></details>`:''}</div>`).join(''):''}
+const ours=()=>{const m=new Map;for(const r of R)if(r.c==='CGI')m.set(id(r),[...(m.get(id(r))||[]),r]);return m};
+const now=a=>a.find(r=>r.m===meet.id)||a.at(-1);
+function following(){
+  const o=ours(),F=[...stars].filter(k=>o.has(k));$('fs').textContent=F.length?`Scores from the ${meet.short}. Change the meet on the Meet tab.`:'Star an athlete below and her scores stay here at the top.';
+  $('mine').innerHTML=F.map(k=>{const h=o.get(k),r=h.find(x=>x.m===meet.id);if(!r)return `<div class="card"><div class="top"><div><h3>${esc(h[0].n)}</h3><span class="club">Level ${h[0].l}. No scores at this meet.</span></div><span></span>${starBtn(h[0])}</div></div>`;const p=place(r,'aa');return `<div class="card"><div class="top"><div><h3>${esc(r.n)}</h3><span class="club">Level ${r.l} ${esc(r.d)}, session ${r.s}${p?`. Place ${p}${meet.full?` of ${group(r).filter(x=>total(x)!=null).length}`:''}`:''}</span></div><span class="aa num">${f(total(r))}</span>${starBtn(r)}</div>${evs(r)}</div>`}).join('');pick();next()}
+function pick(){const q=$('q').value.trim().toLowerCase();
+  $('pick').innerHTML=[...ours().values()].map(now).filter(r=>!stars.has(id(r))&&(`${r.n} level ${r.l}`).toLowerCase().includes(q)).sort((a,b)=>a.l-b.l||a.n.localeCompare(b.n)).map(r=>`<li class="row"><span class="rk num">L${r.l}</span><h3>${esc(r.n)}</h3><span></span>${starBtn(r)}</li>`).join('')||'<li class="card soft">No CGI athlete matches that.</li>'}
+// A missing event means "not posted", never zero: an all-around needs all four events before it is compared.
+const sv=(r,k)=>{const v=k==='aa'?(r.v.every(x=>x!=null)?r.v.reduce((a,b)=>a+b):null):r.v[EV().findIndex(e=>e.key===k)];return v??null};
+const mt=r=>C.meets.find(m=>m.id===r.m),sg=x=>x==null?'–':(x>=0?'+':'−')+Math.abs(x).toFixed(3);
+function season(){
+  const o=ours(),keys=[...o.keys()].sort((a,b)=>(stars.has(b)-stars.has(a))||o.get(a)[0].l-o.get(b)[0].l||a.localeCompare(b));
+  if(!snWho)snWho=[...stars].find(k=>o.has(k))||keys[0];
+  $('who').innerHTML=keys.map(k=>{const r=o.get(k)[0];return `<option value="${esc(k)}">${esc(r.n)}, Level ${r.l}${stars.has(k)?' (following)':''}</option>`}).join('');$('who').value=snWho;
+  const M=[...o.get(snWho)].sort((a,b)=>C.meets.indexOf(mt(a))-C.meets.indexOf(mt(b))),nm=all().find(e=>e.key===snEv).name;
+  const pts=k=>M.map(r=>({t:mt(r).short,y:mt(r).day,v:sv(r,k)})).filter(p=>p.v!=null),ch=k=>{const p=pts(k);return p.length>1?p.at(-1).v-p[0].v:null},P=pts(snEv),dl=ch(snEv);
+  const gaps=M.map(r=>{const x=EV().filter((e,i)=>r.v[i]==null).map(e=>e.name.toLowerCase());return x.length?`${mt(r).short}: no ${x.length===4?'scores':x.join(', ')} posted.`:''}).filter(Boolean);
+  let H=`<div class="delta"><span class="num">${dl==null?f(P.at(-1)?.v):sg(dl)}</span><span>${nm}, ${dl==null?(P.length?esc(P[0].t)+' only':'not enough scores yet'):esc(P[0].t)+' to '+esc(P.at(-1).t)}</span></div>`;
+  if(P.length>1){const b=P.reduce((a,p)=>p.v>a.v?p:a);H+=`<p>Season best: <b>${f(b.v)}</b> at ${esc(b.t)}, ${esc(b.y)}.</p>`}
+  if(gaps.length)H+=`<p class="note">${esc(gaps.join(' '))} Missing events are left out of the comparison, not counted as zero.</p>`;
+  if(P.length>1)H+=`<svg id="chart" role="img" aria-label="${nm} by meet: ${P.map(p=>esc(p.t)+' '+f(p.v)).join(', ')}"></svg>`;
+  H+='<div style="margin-top:12px">'+all().map(e=>{const p=pts(e.key);return `<button class="prog" data-ev="${e.key}" aria-pressed="${e.key===snEv}"><b>${e.name}</b><span class="num"><small>First</small>${f(p[0]?.v)}</span><span class="num"><small>Last</small>${f(p.length>1?p.at(-1).v:null)}</span><span class="num"><small>Change</small>${sg(ch(e.key))}</span></button>`}).join('')+'</div>';
+  H+='<h2>Meet by meet</h2>'+M.map(r=>{const p=r.p??place(r,'aa'),t=r.v.filter(x=>x!=null),full=t.length===4;return `<div class="card"><div class="top" style="grid-template-columns:1fr auto"><div><h3>${esc(mt(r).name)}</h3><span class="club">${esc(mt(r).dates)}, ${esc(r.d)}${p&&full?', place '+esc(p):''}</span></div><span class="aa num" style="font-size:28px">${full?f(sv(r,'aa')):'–'}</span></div><div class="ev">${EV().map((e,i)=>`<span class="${snEv===e.key?'on':''}">${e.name}<b class="num">${f(r.v[i])}</b></span>`).join('')}</div></div>`}).join('');
+  const r=[...M].reverse().find(x=>mt(x).full&&x.v.some(v=>v!=null));
+  if(r&&r.v.some(x=>x!=null)){const g=group(r);H+=`<h2>Against her division</h2><p class="soft">${esc(mt(r).short)}, Level ${r.l} ${esc(r.d)}. Bar: her score. Upright line: the division average. The scale runs from 7.0 to 10.0.</p>`+EV().map((e,i)=>{const x=g.map(y=>y.v[i]).filter(y=>y!=null),av=x.reduce((a,b)=>a+b,0)/x.length,w=n=>Math.max(0,Math.min(100,(n-7)/3*100));return `<div class="avg"><b>${e.name}</b><div class="track" role="img" aria-label="${f(r.v[i])}, division average ${f(av)}">${r.v[i]==null?'':`<i style="width:${w(r.v[i])}%"></i>`}<u style="left:${w(av)}%"></u></div><span class="num" style="font-size:21px">${f(r.v[i])}</span></div>`}).join('')}
+  $('sn').innerHTML=H;const s=$('chart');if(!s)return;
+  const W=s.clientWidth||340,V=P.map(p=>p.v),lo=Math.min(...V),hi=Math.max(...V),X=i=>26+i*(W-52)/(V.length-1),Y=v=>hi===lo?100:146-(v-lo)/(hi-lo)*110,low=i=>V.length>4&&i%2;
+  s.setAttribute('viewBox',`0 0 ${W} 220`);
+  s.innerHTML=`<polyline points="${V.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="var(--link)" stroke-width="4" stroke-linejoin="round"/>`+V.map((v,i)=>{const w=P[i].y.split(' ');return `<circle cx="${X(i)}" cy="${Y(v)}" r="6" fill="var(--link)"/><text class="v" text-anchor="middle" x="${X(i)}" y="${Y(v)+(low(i)?25:-14)}">${f(v)}</text><text text-anchor="middle" x="${X(i)}" y="194">${esc(w[0])}</text><text text-anchor="middle" x="${X(i)}" y="212">${esc(w.slice(1).join(' '))}</text>`}).join('')}
+const views=['live','following','season','sources'];
+const cur=()=>{const h=location.hash.slice(1);return views.includes(h)?h:'live'};
+function draw(){const v=cur();views.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('mname').textContent=v==='season'?`CGI season ${C.season}`:v==='sources'?'About these scores':meet.name;$('mmeta').textContent=v==='season'?`${C.meets.length} meets so far, updated ${new Date(C.updated+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}`:v==='sources'?'':`${meet.dates}, ${meet.place}`;$('livebar').hidden=v==='season'||v==='sources'||!meet.full;const on=onNow(meet);$('play').hidden=on;$('fill').parentElement.hidden=on;if(!timer)$('stat').textContent=on?`Live. Newest scores ${C.updated_at?new Date(C.updated_at).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'not in yet'}`:'Final';({live:board,following,season,sources(){}})[v]()}
+// Replay: divisions rotate through the four events together. The order is made up; the scores are real.
+function stop(){clearInterval(timer);timer=0;shown=null;last=null;$('play').textContent='Replay as live';$('stat').textContent='Final';$('fill').style.width=0;$('feed').hidden=true;draw()}
+function play(){
+  if(timer)return stop();
+  const S=R.filter(r=>r.m===meet.id&&r.s===st.s),D=uniq(S.map(dk)),Q=[];
+  for(let t=0;t<4;t++){const by=D.map((d,j)=>S.filter(r=>dk(r)===d&&r.v[(j+t)%4]!=null).sort((a,b)=>(a.i*7919+t*31)%101-(b.i*7919+t*31)%101).map(r=>[r,(j+t)%4,t]));for(let k=0;by.some(b=>k<b.length);k++)by.forEach(b=>b[k]&&Q.push(b[k]))}
+  shown=new Set;let n=0;$('play').textContent='Stop replay';
+  timer=setInterval(()=>{if(n>=Q.length)return stop();const [r,e,t]=Q[n++];last=r.i*4+e;shown.add(last);$('fill').style.width=n/Q.length*100+'%';$('stat').textContent=`Rotation ${t+1} of 4`;
+    if(r.c==='CGI'){$('feed').hidden=false;$('feed').textContent=`${r.n}: ${f(r.v[e])} on ${EV()[e].name.toLowerCase()}, place ${place(r,EV()[e].key)} so far`}draw()},260);draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.star){const k=b.dataset.star;stars.has(k)?stars.delete(k):stars.add(k);store.set('cgi-stars',[...stars]);draw()}
+  else if(b.dataset.ev){snEv=b.dataset.ev;season()}
+  else if(b.id==='play')play();
+  else{const p=b.parentElement.id,v=b.dataset.v;if(p==='sess'){if(timer)stop();st.s=+v;st.d='cgi'}else if(p==='divs')st.d=v;else if(p==='evs')st.e=v;else return;const x=b.parentElement.scrollLeft;board();$(p).scrollLeft=x}});
+$('mt').addEventListener('change',e=>{if(timer)stop();meet=C.meets.find(m=>m.id===e.target.value);st.s=Math.min(...R.filter(x=>x.m===meet.id).map(x=>x.s));st.d='cgi';draw()});$('q').addEventListener('input',pick);$('who').addEventListener('change',e=>{snWho=e.target.value;season()});
+addEventListener('hashchange',()=>{draw();scrollTo(0,0)});let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;if(cur()==='season')season()}});
+// Load, then look again every minute while the page is on screen. A session under way is listed in config `schedule`, in the meet's own time zone.
+const onNow=m=>(C.schedule||[]).some(w=>{const t=new Date().toLocaleString('sv',{timeZone:w.tz}).replace(' ','T'),d=t.slice(0,10),h=t.slice(11);return m.name.toLowerCase().includes(w.match.toLowerCase())&&new Date(w.start)-new Date(m.start||0)<4.5*864e5&&(w.sessions?w.sessions.some(([a,b])=>a<=t&&t<b):d>=w.start&&d<=w.end&&h>='08'&&h<'21')});
+let seen='';
+const load=()=>Promise.all(['data/config.json','data/scores.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.text()}))).then(t=>{
+  if(timer||t.join()===seen)return;const first=!seen;seen=t.join();const [c,r]=t.map(x=>JSON.parse(x));
+  C=c;R=r.map((x,i)=>({...x,i}));G.clear();for(const x of R){const k=gk(x);G.has(k)?G.get(k).push(x):G.set(k,[x])}
+  if(first){const n=(m,k)=>R.filter(x=>x.m===m.id&&x.c==='CGI').length>k;meet=C.meets.find(m=>onNow(m)&&n(m,0))||C.meets.filter(m=>n(m,4)).at(-1)||C.meets.at(-1);st.s=Math.min(...R.filter(x=>x.m===meet.id&&x.c==='CGI').map(x=>x.s));st.d='cgi'}
+  else meet=C.meets.find(m=>m.id===meet.id)||meet;
+  draw()});
+setInterval(()=>{if(!document.hidden&&C)load().catch(()=>{})},6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&C)load().catch(()=>{})});
+load().catch(()=>{$('mname').textContent='Scores did not load';$('mmeta').textContent='Check your connection, then reload the page.'});
+}
+</script></body></html>
