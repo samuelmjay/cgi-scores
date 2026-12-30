@@ -227,13 +227,63 @@
       "tz": "America/Denver",
       "start": "2027-01-08",
       "end": "2027-01-10",
-      "place": "Loveland, CO",
+      "place": "The Ranch Events Complex, Loveland, CO",
       "levels": [
         6,
         7,
         8,
         9,
         10
+      ],
+      "starts": "Open stretch",
+      "ends": "Awards",
+      "address": "Pedersen Building, The Ranch Events Complex, 5290 Arena Circle, Loveland, CO 80538",
+      "site": "https://jesssmk.wixsite.com/sweetheartbreak-meet",
+      "sessions": [
+        [
+          "2027-01-08T08:00",
+          "2027-01-08T10:45",
+          "Level 8"
+        ],
+        [
+          "2027-01-08T11:00",
+          "2027-01-08T13:45",
+          "Level 8"
+        ],
+        [
+          "2027-01-08T14:00",
+          "2027-01-08T17:35",
+          "Level 9"
+        ],
+        [
+          "2027-01-08T18:05",
+          "2027-01-08T21:00",
+          "Level 10"
+        ],
+        [
+          "2027-01-09T08:00",
+          "2027-01-09T11:45",
+          "Level 6"
+        ],
+        [
+          "2027-01-09T11:45",
+          "2027-01-09T15:45",
+          "Level 7"
+        ]
+      ],
+      "info": [
+        [
+          "Tickets",
+          "Adults 12 to 64: $15 a session, $30 a day, $40 for the weekend. Children 5 to 11, seniors 65 and over, military and first responders: $10, $20 or $30. Children 4 and under are free. Cash or credit card."
+        ],
+        [
+          "Parking",
+          "Paid parking is new this year. $3 an hour before 5 pm, $6 an hour after, $30 at most for the day. Pay online, by QR code or at a kiosk."
+        ],
+        [
+          "Food",
+          "No outside food. Catered food and drinks are available, and session goodies are at the computer table."
+        ]
       ]
     },
     {
@@ -315,21 +365,67 @@
           "2027-01-31T18:15",
           "Level 6"
         ]
-      ]
+      ],
+      "starts": "Starts",
+      "ends": "Ends",
+      "site": "https://denverwinterfestclassic.com/2027-schedule"
     },
     {
       "name": "Miami Grit Classic",
       "match": "Grit Classic",
       "tz": "America/New_York",
       "start": "2027-02-12",
-      "end": "2027-02-15",
-      "place": "Miami, FL",
+      "end": "2027-02-14",
+      "place": "Miami-Dade County Fair & Expo Center, Miami, FL",
       "levels": [
         6,
         7,
         8,
         9,
         10
+      ],
+      "starts": "Open stretch",
+      "address": "Arnold Hall, Miami-Dade County Fair & Expo Center, 10901 SW 24th Street, Miami, FL 33165",
+      "sessions": [
+        [
+          "2027-02-12T08:00",
+          "2027-02-12T12:00",
+          "Level 7"
+        ],
+        [
+          "2027-02-12T11:30",
+          "2027-02-12T15:30",
+          "Level 8"
+        ],
+        [
+          "2027-02-12T18:45",
+          "2027-02-12T22:45",
+          "Level 6"
+        ],
+        [
+          "2027-02-13T11:30",
+          "2027-02-13T15:30",
+          "Level 9"
+        ],
+        [
+          "2027-02-13T18:00",
+          "2027-02-13T22:00",
+          "Level 10"
+        ]
+      ],
+      "info": [
+        [
+          "Tickets",
+          "Cash: adults $25, children 4 to 12 $15. Credit card: adults $28, children $18. Children 3 and under are free."
+        ],
+        [
+          "Parking",
+          "$10 a day. The venue may change this."
+        ],
+        [
+          "Traffic",
+          "Friday sessions fall in the morning and afternoon rush. Allow extra time."
+        ]
       ]
     },
     {
@@ -410,5 +506,40 @@
       ]
     }
   ],
-  "updated_at": "2026-12-30T01:52:20+00:00"
+  "updated_at": "2026-12-30T01:52:20+00:00",
+  "practice": [
+    {
+      "start": "2026-12-28",
+      "end": "2027-01-02",
+      "groups": [
+        [
+          "Optionals",
+          "9 am to 1 pm",
+          [
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        ],
+        [
+          "Compulsories",
+          "12 to 3 pm",
+          [
+            2,
+            3,
+            4,
+            5
+          ]
+        ]
+      ],
+      "note": "No practice on Friday, January 1."
+    },
+    {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "note": "Normal practice resumes."
+    }
+  ]
 }
