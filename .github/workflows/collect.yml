@@ -15,7 +15,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: [index.html, manifest.webmanifest, "icons/**", "fonts/**", data/config.json, data/scores.json, .github/workflows/collect.yml]
+    paths: [index.html, manifest.webmanifest, "icons/**", "fonts/**", "logos/**", data/config.json, data/scores.json, .github/workflows/collect.yml]
 permissions:
   contents: write
   actions: write
@@ -55,7 +55,7 @@ jobs:
       - name: Gather the site
         run: |
           mkdir -p site/data
-          cp -r index.html manifest.webmanifest icons fonts site/
+          cp -r index.html manifest.webmanifest icons fonts logos site/
           cp data/config.json data/scores.json site/data/
           printf '<!doctype html><title>Not found</title>Not found\n' > site/404.html
       - uses: actions/configure-pages@v5

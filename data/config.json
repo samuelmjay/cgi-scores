@@ -284,7 +284,8 @@
           "Food",
           "No outside food. Catered food and drinks are available, and session goodies are at the computer table."
         ]
-      ]
+      ],
+      "logo": "logos/sweetheart.webp"
     },
     {
       "name": "Pikes Peak Cup",
@@ -299,6 +300,63 @@
         8,
         9,
         10
+      ],
+      "logo": "logos/pikes-peak.webp",
+      "starts": "Open stretch",
+      "address": "Broadmoor Hall, The Broadmoor, 1 Lake Avenue, Colorado Springs, CO 80906",
+      "site": "http://www.pikespeakcup.com/sessions",
+      "tickets": "https://www.eventbrite.com/e/pikes-peak-cup-2027-tickets-2005945662475",
+      "sessions": [
+        [
+          "2027-01-22T08:00",
+          "2027-01-22T11:15",
+          "Level 8",
+          "Aspen gym"
+        ],
+        [
+          "2027-01-22T11:15",
+          "2027-01-22T14:30",
+          "Level 8",
+          "Aspen gym"
+        ],
+        [
+          "2027-01-22T14:30",
+          "2027-01-22T18:00",
+          "Level 10",
+          "Breckenridge gym"
+        ],
+        [
+          "2027-01-22T18:00",
+          "2027-01-22T21:30",
+          "Level 9",
+          "Copper gym"
+        ],
+        [
+          "2027-01-23T08:00",
+          "2027-01-23T11:00",
+          "Level 7",
+          "Copper gym"
+        ],
+        [
+          "2027-01-23T11:00",
+          "2027-01-23T14:15",
+          "Level 6",
+          "Aspen gym"
+        ]
+      ],
+      "info": [
+        [
+          "Tickets",
+          "Weekend: adults $40, children 3 to 12 and seniors 65 and over $30. Single day: $30 and $25. Event finals: $15 and $10. Weekend passes include finals. Single day tickets do not."
+        ],
+        [
+          "Event finals",
+          "Saturday, open stretch at 6:30 pm. For the top scorers on each event at Levels 8, 9 and 10."
+        ],
+        [
+          "Getting in",
+          "Enter through Broadmoor Hall, across the street from the hotel. Awards follow each session there."
+        ]
       ]
     },
     {
@@ -323,52 +381,73 @@
         [
           "2027-01-29T08:30",
           "2027-01-29T11:45",
-          "Level 8"
+          "Level 8",
+          "Magness Arena"
         ],
         [
           "2027-01-29T12:15",
           "2027-01-29T15:15",
-          "Level 9"
+          "Level 9",
+          "Magness Arena"
         ],
         [
           "2027-01-29T16:15",
           "2027-01-29T19:45",
-          "Level 10"
+          "Level 10",
+          "Magness Arena"
         ],
         [
           "2027-01-30T08:00",
           "2027-01-30T11:00",
-          "Levels 2 and 3"
+          "Levels 2 and 3",
+          "Practice gym"
         ],
         [
           "2027-01-30T08:00",
           "2027-01-30T10:45",
-          "Level 9"
+          "Level 9",
+          "Magness Arena"
         ],
         [
           "2027-01-30T11:30",
           "2027-01-30T14:30",
-          "Levels 4 and 5"
+          "Levels 4 and 5",
+          "Practice gym"
         ],
         [
           "2027-01-31T08:00",
           "2027-01-31T11:30",
-          "Level 8"
+          "Level 8",
+          "Magness Arena"
         ],
         [
           "2027-01-31T11:45",
           "2027-01-31T15:15",
-          "Level 7"
+          "Level 7",
+          "Magness Arena"
         ],
         [
           "2027-01-31T15:30",
           "2027-01-31T18:15",
-          "Level 6"
+          "Level 6",
+          "Fieldhouse"
         ]
       ],
       "starts": "Starts",
       "ends": "Ends",
-      "site": "https://denverwinterfestclassic.com/2027-schedule"
+      "site": "https://denverwinterfestclassic.com/2027-schedule",
+      "logo": "logos/winterfest.webp",
+      "address": "Ritchie Center, University of Denver, Denver, CO",
+      "info": [
+        [
+          "Tickets",
+          "Ages 9 and up: $20 a session, $50 for the weekend. Ages 3 to 8: $10 a session, $35 for the weekend. Under 3 is free. The college meet is separate."
+        ],
+        [
+          "Bags",
+          "Clear bags only for all spectators."
+        ]
+      ]
     },
     {
       "name": "Miami Grit Classic",
@@ -426,7 +505,9 @@
           "Traffic",
           "Friday sessions fall in the morning and afternoon rush. Allow extra time."
         ]
-      ]
+      ],
+      "logo": "logos/miami-grit.webp",
+      "site": "https://miamigritclassic.com/"
     },
     {
       "name": "Courtney Kupets Pink Invitational",
@@ -434,14 +515,17 @@
       "tz": "America/New_York",
       "start": "2027-03-05",
       "end": "2027-03-07",
-      "place": "Savannah, GA",
+      "place": "Savannah Convention and Trade Center, Savannah, GA",
       "levels": [
         6,
         7,
         8,
         9,
         10
-      ]
+      ],
+      "logo": "logos/kupets.webp",
+      "address": "Savannah Convention and Trade Center, Savannah, GA",
+      "site": "https://www.ckpinkinvitational.com/schedule.html"
     },
     {
       "name": "Colorado State Championships",
