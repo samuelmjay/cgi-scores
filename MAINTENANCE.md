@@ -36,6 +36,10 @@ Never enter which gymnast is in which session. This page is public, and that wou
 
 A run that sees a session within 14 hours starts the next run, and so on until the last session ends. To stop it, cancel the run in the Actions tab.
 
+## Following gymnasts before their first meet
+
+`roster` in `data/config.json` lists first name, last initial and level. To check last initials, run the workflow "Find gymnasts from last season" with a list of first names. Keep it alphabetical, and never note a session. Once a gymnast has scores, the roster entry is ignored.
+
 ## Leaving a meet out
 
 Add its MyMeetScores id to `source.skip_ids` and take it out of `meets`. The August 2026 CGI mobility meet is left out this way.
