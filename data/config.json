@@ -591,41 +591,6 @@
     }
   ],
   "updated_at": "2026-12-30T01:52:20+00:00",
-  "practice": [
-    {
-      "start": "2026-12-28",
-      "end": "2027-01-02",
-      "groups": [
-        [
-          "Optionals",
-          "9 am to 1 pm",
-          [
-            6,
-            7,
-            8,
-            9,
-            10
-          ]
-        ],
-        [
-          "Compulsories",
-          "12 to 3 pm",
-          [
-            2,
-            3,
-            4,
-            5
-          ]
-        ]
-      ],
-      "note": "No practice on Friday, January 1."
-    },
-    {
-      "start": "2027-01-04",
-      "end": "2027-01-04",
-      "note": "Normal practice resumes."
-    }
-  ],
   "roster": [
     {
       "n": "Alayah H.",

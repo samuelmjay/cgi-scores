@@ -30,7 +30,7 @@ On a phone, the page installs from Share, Add to Home Screen.
 
 Each entry in `schedule` has `match` (words in the meet's name at MyMeetScores), its time zone and its dates. With no `sessions`, scores are read all day, 8 am to 9 pm local time. When the host posts times, add `sessions` as `[start, end, level]`, with the gym as an optional fourth value: fewer reads, and parents see the times in the app. Add only sessions with CGI athletes.
 
-Optional fields for the meet guide on the Schedule tab: `starts` and `ends` (what the two times are, such as Open stretch and Awards), `logo` (a file in `logos/`), `address`, `site`, `tickets` (a link), and `info` as `[title, text]`. If the host gives no end time, enter four hours after the start so scores are still read, and leave out `ends` so the guess is not shown. `practice` holds gym practice changes; each disappears after its `end` date.
+Optional fields for the meet guide on the Schedule tab: `starts` and `ends` (what the two times are, such as Open stretch and Awards), `logo` (a file in `logos/`), `address`, `site`, `tickets` (a link), and `info` as `[title, text]`. If the host gives no end time, enter four hours after the start so scores are still read, and leave out `ends` so the guess is not shown.
 
 Never enter which gymnast is in which session. This page is public, and that would say where a named child will be and when. Each family picks its level and session, and the choice is kept only on that phone.
 
