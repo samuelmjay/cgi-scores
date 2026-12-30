@@ -67,7 +67,7 @@ class Collect(unittest.TestCase):
         self.assertEqual([r['n'] for r in rows], ['Bea B.'])
 
     def test_fall_2026_matches_hand_checked_scores(self):
-        """The ten fall meets were first read and totalled by hand. The collector must agree, girl by girl."""
+        """The ten fall meets were first read and totalled by hand. The collector must agree, gymnast by gymnast."""
         for f in sorted((ROOT / 'tests' / 'fall-2026').glob('*.txt')):
             path = c.MEETS / f'{f.stem}.json'
             if not path.exists(): self.skipTest('meets not collected yet')

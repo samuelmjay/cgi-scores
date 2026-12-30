@@ -117,7 +117,7 @@ def convert(meet_id, results, team_id, hide=()):
         n, letters = display(r['name']), 1
         while ours and seen.get((n, str(r['level'])), r['gymnast_id']) != r['gymnast_id'] and letters < 4:
             letters += 1
-            n = display(r['name'], letters)                                  # two girls, same first name and initial
+            n = display(r['name'], letters)                                  # two gymnasts, same first name and initial
         if ours:
             seen[(n, str(r['level']))] = r['gymnast_id']
         s = re.sub(r'\D', '', str(r['session'] or '')) or '1'

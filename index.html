@@ -2,202 +2,302 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>CGI Meet Scores</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CGI Scores"><meta name="theme-color" content="#43b02a">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CGI Scores"><meta name="theme-color" content="#4fbb33">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
-:root{color-scheme:light;--mat:#43b02a;--ink:#0c1a08;--her:#0c1a08}
+@font-face{font-family:Anybody;src:url(fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--mat:#46b42a;--ink:#07210b;--pine:#0d3512;--paper:#fff;--wash:#eaf6e5;--line:#d3e3cd;--quiet:#4b5f4a;--her:#0d3512;--spring:cubic-bezier(.2,1.5,.4,1)}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--mat)}
-body{margin:0;background:var(--mat);color:var(--ink);font:500 16px/1.4 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-.in{max-width:760px;margin:0 auto;padding-inline:max(22px,env(safe-area-inset-left,0px)) max(22px,env(safe-area-inset-right,0px))}
-header{padding-top:calc(20px + env(safe-area-inset-top,0px))}
-.brand{display:grid;grid-template-columns:1fr 74px;gap:14px;align-items:center;padding-bottom:14px;border-bottom:5px solid #fff}
-.brand img{width:74px;height:74px;display:block}
-h1{font-weight:800;font-size:29px;line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h2{font-weight:800;font-size:24px;line-height:1.1;letter-spacing:-.01em;margin:26px 0 8px}
-h3{font-weight:800;font-size:19px;line-height:1.2;margin:0}
-p{margin:6px 0;max-width:62ch}#mmeta{font-weight:700;margin:6px 0 0}
-.num{font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
-button,select,input{font:700 16px "Bricolage Grotesque",system-ui,sans-serif;color:inherit;min-height:46px}
-button{cursor:pointer;border:0;background:none}
+html{background:#379f1d;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font:500 16px/1.4 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(130% 55% at 50% -6%,#7fd95c 0,#46b42a 52%,#379f1d 100%)}
+.w{max-width:560px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.dis{font-family:Anybody,sans-serif;font-weight:850;font-stretch:100%;line-height:.9;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0;list-style:none}
+h2{font:850 26px/1 Anybody,sans-serif;font-stretch:112%}
+button,select,input{font:600 16px "Instrument Sans",system-ui,sans-serif;color:inherit;border:0;background:none;padding:0}
+button,summary{cursor:pointer;touch-action:manipulation}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-label{display:block;font-weight:700;margin:16px 0 5px}
-select,input{width:100%;border:0;border-radius:0;background:#fff;padding:0 12px}
-input::placeholder{color:#4a5a45}
-.live{display:flex;gap:12px;align-items:center;padding:12px 0;flex-wrap:wrap;font-weight:700}
-.live button{background:var(--ink);color:#fff;padding:0 16px}
-.bar{height:8px;background:#ffffff80;flex:1 1 90px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);width:0}
-.seg{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-top:8px;border-block:4px solid #fff}
-.seg button{flex:none;padding:0 13px}
-.seg button[aria-pressed=true]{background:#fff;font-weight:800}
-.feed{background:#fff;padding:10px 14px;margin-top:12px;min-height:44px;font-weight:700}
-ol,ul{list-style:none;margin:0;padding:0}
-.row{display:grid;grid-template-columns:40px 1fr auto 44px;gap:2px 8px;align-items:center;padding:10px 22px;margin-inline:-22px;border-bottom:3px solid #ffffff73}
-.row.us{background:#fff;border-bottom-color:var(--mat)}
-.row .rk{font-size:29px;line-height:1}.row .aa{font-size:30px;line-height:1}
-.row .ev{grid-column:2/-1}
-.club{font-size:15px}
-.ev{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:15px}
-.ev b{display:block;font-size:19px;line-height:1.2}
-.ev .on b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
-.ev .new{background:var(--ink);color:#fff;margin:-4px;padding:4px}
-.star{width:44px;padding:0;font-size:0}.star svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
-.star[aria-pressed=true] svg{fill:#f4bd1a;stroke:var(--ink)}
-#mine{padding-top:16px}.girl{padding-bottom:22px}
-.band{display:grid;grid-template-columns:1fr auto 44px;gap:8px;align-items:center;margin-left:-22px;padding:5px 26px 5px 22px;background:var(--her);color:#fff;clip-path:polygon(0 0,100% 0,calc(100% - 18px) 50%,100% 100%,0 100%)}
-.band h2{margin:0;font-size:25px}.band span{font-size:15px;font-weight:700;text-align:right}
-.big{font-size:clamp(76px,25vw,104px);line-height:1;letter-spacing:-.045em;margin:8px 0 2px}
-.girl .ev{margin-top:10px}.girl .ev b{font-size:23px}.girl .ev span{display:flex;flex-direction:column;align-items:flex-start}
-.girl .ev .next{background:#fff;margin:-6px -4px;padding:6px 4px}
-.ros{display:block}.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;text-align:center;font-size:14px;font-weight:700;line-height:1.15}.wall div{display:flex;flex-direction:column;align-items:center;gap:4px}
-.go{display:flex;align-items:center;justify-content:center;min-height:52px;background:var(--ink);color:#fff;font-weight:800;font-size:18px;text-decoration:none}
-.floor{border:5px solid #fff;margin-top:16px}.floor svg{display:block;width:100%;height:300px}
-.floor text{font-family:"Bricolage Grotesque",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--mat);stroke-width:4px}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:16px}
-.tile{border-top:5px solid #fff;padding:6px 8px 4px;margin-inline:0;text-align:left;display:block}
-.tile[aria-pressed=true]{background:#fff}.tile span{display:flex;justify-content:space-between;gap:6px}.tile b{display:block;font-size:36px;line-height:1.1}
-.tile:first-child{grid-column:1/-1}
-.note{background:#fff;padding:10px 14px;margin-top:14px}
-.card{border-top:4px solid #fff;padding:12px 0 16px}
-.card .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:8px}.card .top .num{font-size:30px;line-height:1;flex:none}
-.avg{display:grid;grid-template-columns:60px 1fr 62px;gap:10px;align-items:center;padding:7px 0}.track{position:relative;height:24px;background:#fff}
-.track i{position:absolute;inset:0 auto 0 0;background:var(--her)}.track u{position:absolute;top:-5px;bottom:-5px;width:4px;background:var(--ink);outline:2px solid #fff}
-#next .card:first-child{border-top:0}dl{margin:0}dt{font-weight:800;margin-top:16px;font-size:18px}dd{margin:2px 0 0}
-summary{min-height:46px;display:flex;align-items:center;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}details li{padding:4px 0}details li b{font-weight:800}
-nav{position:fixed;inset:auto 0 0;background:#fff;padding:6px 0 calc(8px + env(safe-area-inset-bottom,0px));z-index:3}
-nav .in{display:grid;grid-template-columns:repeat(4,1fr);padding-inline:6px}
-nav a{display:flex;align-items:center;justify-content:center;min-height:52px;color:#3c4a38;text-decoration:none;font-size:15px;font-weight:700}
-nav a[aria-current]{color:var(--ink);background:#d9f2d1;font-weight:800;border-radius:8px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
 [hidden]{display:none!important}
+.fit{display:block;white-space:nowrap;overflow:visible;transition:font-stretch .7s var(--spring)}
+.fit>span{display:inline-block}
+/* top bar */
+header{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.top{display:flex;align-items:center;gap:12px;min-height:56px}
+.top img{width:52px;height:52px;border-radius:15px;display:block}
+.top div{flex:1;line-height:1.2}.top b{display:block;font-size:17px;font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 13px;border-radius:16px;background:var(--ink);color:#fff;font-size:14px;font-weight:700}
+.pill.on:before{content:"";width:9px;height:9px;border-radius:50%;background:#ffd23e;animation:beat 1.4s infinite}
+@keyframes beat{50%{opacity:.25}}
+/* a gymnast's panel */
+.deck{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:14px max(16px,calc((100vw - 528px)/2)) 6px;scroll-padding-inline:max(16px,calc((100vw - 528px)/2))}
+.deck::-webkit-scrollbar,.rack::-webkit-scrollbar{display:none}
+.gym{position:relative;flex:0 0 min(100%,528px);scroll-snap-align:center;background:var(--her);color:#fff;border-radius:30px;padding:20px 20px 0;overflow:hidden;isolation:isolate;display:flex;flex-direction:column}
+.deck.many .gym{flex-basis:min(calc(100% - 26px),500px)}
+.gym:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(90% 60% at 80% 0,#ffffff38,transparent 70%)}
+.gym .div{display:flex;align-items:center;font-size:15px;font-weight:600;min-height:44px;margin-top:-8px}
+.gym .name{padding-right:104px;color:color-mix(in srgb,var(--her) 22%,#fff)}
+.gym .aa{margin-top:10px;line-height:.8}
+.gym .say{margin-top:16px;font-size:17px;font-weight:600;display:flex;flex-wrap:wrap;gap:2px 14px}.gym .say b{font-weight:700}
+.pin{position:absolute;top:-6px;right:18px;filter:drop-shadow(0 7px 7px #0004);transform-origin:50% 0}
+.on-enter .pin{animation:swing 1.5s var(--spring) .35s both}
+@keyframes swing{0%{transform:translateY(-130%)}35%{transform:translateY(0) rotate(9deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}100%{transform:none}}
+.star{width:44px;height:44px;display:grid;place-items:center;flex:none}.star svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.star[aria-pressed=true] svg{fill:#ffd23e;stroke:#ffd23e}
+.paper .star[aria-pressed=true] svg{stroke:#8a6500}
+.pass{display:block;width:calc(100% + 40px);margin:6px -20px 0;flex:none}.gym .pass{margin-top:auto;padding-top:6px}
+.pass .arc{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round}
+.on-enter .arc{stroke-dasharray:1;animation:draw .42s ease-out both;animation-delay:calc(.3s + var(--i)*.3s)}
+.on-enter .hit{animation:hit .3s ease-out both;animation-delay:calc(.62s + var(--i)*.3s)}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes hit{from{opacity:0;transform:translateY(8px)}}
+.pass text{font-family:Anybody,sans-serif;font-weight:850;font-stretch:88%;fill:#fff}
+.evs{display:grid;grid-template-columns:repeat(4,1fr);margin:0 -20px;padding:4px 0 18px;text-align:center;font-size:14px;font-weight:600;line-height:1.25;background:#0000002e}
+.evs>div{display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:10px}
+.ico{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.tag{border-radius:9px;padding:1px 9px;font-weight:700;color:var(--ink)}.t1{background:#ffd23e}.t2{background:#dfe5ea}.t3{background:#f0a873}
+.best{color:#ffe89a}
+.field{margin:14px 0 4px}.field svg{display:block;width:100%;height:34px;overflow:visible}.field p{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.act{display:flex;gap:10px;margin:14px 0 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:25px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;text-decoration:none;flex:1}
+.btn.lite{background:#ffffff;color:var(--ink)}
+/* choose gymnasts */
+.ask{font-size:60px;margin:26px 0 8px}
+.find{width:100%;min-height:54px;border-radius:27px;background:#fff;padding:0 22px;font-size:17px;margin:16px 0 4px}
+.find::placeholder{color:var(--quiet)}
+.lvl{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 14px}.lvl h3{flex-basis:100%;font-size:16px;font-weight:700}
+.chip{min-height:46px;padding:0 17px;border-radius:23px;background:#fff;font-weight:700;transition:transform .15s}.chip:active{transform:scale(.95)}
+.chip[aria-pressed=true]{background:var(--her);color:#fff}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:88vh;border-radius:30px 30px 0 0;background:#bfe6b2;color:var(--ink);overflow:auto}
+dialog::backdrop{background:#07210bb3}dialog[open]{animation:up .35s cubic-bezier(.2,.9,.3,1)}@keyframes up{from{transform:translateY(60%)}}
+.dh{position:sticky;top:0;background:#bfe6b2;padding:18px 18px 8px;z-index:1}.dh div{display:flex;justify-content:space-between;align-items:center}
+/* meet */
+.sel{position:relative;display:block}.sel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.sel:focus-within{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.big{display:flex;align-items:center;gap:10px;margin-top:14px}.big .fit{flex:1}
+.down{width:34px;height:34px;flex:none;border-radius:50%;background:var(--ink);display:grid;place-items:center}.down svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.which{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;margin-top:14px;padding:0 9px 0 20px;border-radius:26px;background:#fff;font-weight:700;font-size:17px}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);margin-top:10px;background:#0d351229;border-radius:22px;padding:4px}
+.seg button{min-height:62px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:700}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 2px 8px #07210b30}
+.feed{margin-top:12px;background:var(--ink);color:#fff;border-radius:18px;padding:12px 16px;font-weight:600}
+.podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:6px;align-items:end;margin-top:26px;text-align:center}
+.step .who{font-weight:700;font-size:17px;line-height:1.15;padding:0 2px}.step small{display:block;font-size:13.5px;font-weight:600;line-height:1.2;margin:2px 0 8px}
+.step .block{background:#fff;border-radius:14px 14px 0 0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:12px 4px 14px}
+.step .block b{font-size:22px;font-stretch:84%}
+.step.us .block{background:var(--her);color:#fff}
+.on-enter .step .block{animation:rise .55s cubic-bezier(.2,.9,.3,1.15) both;transform-origin:50% 100%}.on-enter .step:nth-child(1) .block{animation-delay:.12s}.on-enter .step:nth-child(3) .block{animation-delay:.2s}
+@keyframes rise{from{transform:scaleY(.2)}}
+.paper{background:#fff;border-radius:26px;padding:6px 0;margin-top:14px;overflow:hidden}
+.podium+.paper{margin-top:0;border-radius:0 0 26px 26px}
+.paper h3{padding:16px 18px 6px;font:850 20px/1 Anybody,sans-serif;font-stretch:110%}
+.r{border-bottom:1px solid var(--line)}.r:last-child{border:0}
+.r summary{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;min-height:62px;padding:7px 18px;list-style:none}.r summary::-webkit-details-marker{display:none}
+.r.us summary{background:var(--wash)}
+.r .rk{font-size:22px;font-stretch:80%;text-align:center}.r .nm b{display:block;font-size:17px;line-height:1.2}.r .nm span{font-size:14px;color:var(--quiet)}
+.r .sc{text-align:right}.r .sc b{display:block;font-size:23px;font-stretch:86%;line-height:1.05}.r .sc span{font-size:13.5px;color:var(--quiet);font-weight:600}
+.r .in{display:grid;grid-template-columns:repeat(4,1fr) 44px;align-items:center;text-align:center;padding:4px 12px 12px 18px;font-size:13.5px;color:var(--quiet);font-weight:600}.r .in b{display:block;font-size:19px;font-stretch:84%;color:var(--ink);line-height:1.2}
+.new b{background:#ffd23e;border-radius:7px}
+.medal{display:block;margin:auto}
+.play{display:flex;align-items:center;gap:12px;margin-top:16px}.play .btn{flex:none}
+.bar{flex:1;height:8px;border-radius:4px;background:#0d351233;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ink)}
+/* season */
+.sea{background:var(--her);color:#fff;border-radius:30px;padding:18px 20px 0;margin-top:14px;overflow:hidden;position:relative;isolation:isolate}
+.sea:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(90% 60% at 80% 0,#ffffff38,transparent 70%)}
+.sea .down{background:#fff}.sea .down svg{stroke:var(--ink)}
+.sea .seg{background:#0000002e}.sea .seg button[aria-pressed=true]{color:var(--ink)}
+.sum{margin-top:18px}.sum .dis{display:block}.sum p{font-size:16px;font-weight:600;line-height:1.3;margin-top:8px}
+.rack{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 8px;position:relative}
+.rail{height:9px;border-radius:5px;background:var(--pine);margin:16px 0 -4px;position:relative;z-index:1}
+.rack div{flex:0 0 86px;text-align:center;font-size:13.5px;font-weight:700;line-height:1.15;transform-origin:50% 0}
+.rack svg{filter:drop-shadow(0 5px 5px #07210b40)}
+.on-enter .rack svg{animation:swing 1.3s var(--spring) both;animation-delay:calc(var(--i)*.07s);transform-origin:50% 0}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+th,td{padding:9px 0;text-align:center;border-bottom:1px solid var(--line);font-weight:600}tr:last-child>*{border:0}
+thead th{color:var(--quiet);font-size:13px}thead .ico{margin:auto;width:26px;height:26px;color:var(--ink)}
+tbody th{text-align:left;padding-left:18px;font-weight:700;line-height:1.2}tbody th small{display:block;font-weight:500;font-size:13px;color:var(--quiet)}
+td span{font:750 15.5px Anybody,sans-serif;font-stretch:78%;display:inline-block;padding:4px 5px;border-radius:8px}td.hi span{background:var(--her);color:#fff}
+tr>:last-child{padding-right:12px}
+.vs{display:grid;grid-template-columns:34px 1fr 58px;gap:12px;align-items:center;padding:8px 18px}.vs svg.f{display:block;width:100%;height:34px;overflow:visible}.vs b{font-size:20px;font-stretch:80%;text-align:right}
+.lead{margin-top:28px}.lead+p{margin-top:6px;font-weight:500}
+/* schedule */
+.days{font-size:120px;margin-top:20px}
+.stop{display:grid;grid-template-columns:66px 1fr;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line)}.stop:last-child{border:0}
+.stop .d{text-align:center;font-weight:700;font-size:14px;line-height:1.15}.stop .d b{display:block;font-size:34px;font-stretch:84%}
+.stop h3{padding:0;font:700 18px/1.2 "Instrument Sans",sans-serif}.stop p{font-size:15px;color:var(--quiet)}
+.stop li{display:flex;justify-content:space-between;gap:10px;padding:7px 11px;border-radius:10px;font-size:15px}.stop ul{margin:9px -11px 0}
+.stop li.hers{background:var(--her);color:#fff;font-weight:700}
+.about{margin-top:18px;background:#fff;border-radius:26px;padding:4px 18px}.about summary{min-height:54px;display:flex;align-items:center;font-weight:700;font-size:17px}.about p,.about dd{margin:0 0 12px}.about dt{font-weight:700}
+/* tab bar */
+nav{position:fixed;inset:auto 0 calc(10px + env(safe-area-inset-bottom,0px));z-index:5;pointer-events:none}
+nav div{pointer-events:auto;display:grid;grid-template-columns:repeat(4,1fr);max-width:420px;margin:0 auto;width:calc(100% - 24px);background:var(--ink);border-radius:32px;padding:6px;box-shadow:0 10px 26px #07210b59}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;border-radius:26px;color:#cfe5c9;text-decoration:none;font-size:13px;font-weight:700}
+nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+nav a[aria-current]{background:#fff;color:var(--ink)}
+@media (max-width:359px){nav a{font-size:11.5px}.evs{font-size:13px}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<header><div class="in"><div class="brand"><div><h1 id="mname">Loading the meet…</h1><p id="mmeta"></p></div><img src="icons/icon-192.png" alt="Colorado Gymnastics Institute" width="74" height="74"></div>
-<div class="live" id="livebar"><button id="play">Replay as live</button><div class="bar" role="presentation"><i id="fill"></i></div><span id="stat">Final</span></div></div></header>
-
+<header class="w"><div class="top"><img src="icons/icon-192.png" alt="Colorado Gymnastics Institute" width="52" height="52"><div><b id="mname">Loading…</b><span id="mmeta"></span></div><span class="pill" id="pill" hidden></span></div></header>
 <main>
-<section id="v-following" hidden><div class="in"><div id="mine"></div><p id="fs"></p>
-  <h2>Follow a girl</h2><label for="q">Find a CGI athlete</label><input type="search" id="q" placeholder="First name or level" autocomplete="off"><ul id="pick" style="margin-top:8px"></ul></div></section>
-<section id="v-live">
-  <div class="in"><label for="mt">Meet</label><select id="mt"></select><div class="seg" id="sess" aria-label="Session"></div><div class="seg" id="divs" aria-label="Division"></div><div class="seg" id="evs" aria-label="Rank by"></div>
-  <p class="feed" id="feed" aria-live="polite" hidden></p><h2 id="lh"></h2><p id="ls"></p><ol id="board"></ol></div>
+<section id="v-following" hidden></section>
+<section id="v-live" hidden class="w">
+  <label class="sel big"><span class="fit dis" id="mt-t" data-max="76"></span><span class="down"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></span><select id="mt" aria-label="Meet"></select></label>
+  <label class="sel which"><span id="dv-t"></span><span class="down"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></span><select id="dv" aria-label="Division"></select></label>
+  <div class="seg" id="evs" role="group" aria-label="Rank by"></div>
+  <p class="feed" id="feed" aria-live="polite" hidden></p>
+  <div id="board"></div>
+  <div class="play" id="livebar"><button class="btn" id="play">Replay this session</button><div class="bar" role="presentation"><i id="fill"></i></div><b id="stat"></b></div>
 </section>
-<section id="v-season" hidden><div class="in"><label for="who">Athlete</label><select id="who"></select><div id="sn"></div></div></section>
-<section id="v-schedule" hidden><div class="in"><div id="next"></div>
-<h2>About these scores</h2>
+<section id="v-season" hidden class="w"></section>
+<section id="v-schedule" hidden class="w"><div id="next"></div>
+<details class="about"><summary>About these scores</summary>
 <p>Scores appear after a meet, once the source posts them. They are not live. Each meet shows every division, Levels 2 to 10, that has a CGI athlete in it. The replay uses real final scores in a made-up order.</p>
 <p>Names show a first name and last initial. A dash means no score was posted. At the 2026 fall State meet, the source posted only beam and floor for five CGI Level 3 athletes and nothing for one Level 2 athlete. Missing scores are left out of comparisons instead of counted as zero. A 0.000 at the source is treated the same way, since it usually means the event was not competed. Places are worked out within each division.</p>
 <p>Stars are saved only on this phone or browser.</p><p>This is a free app made by a CGI parent. It is not an official score service. If you want your child left out, ask the parent who shared it with you.</p>
-<h2>Where the scores come from</h2>
+
 <dl>
 <dt>MyMeetScores: used here</dt><dd>Its terms call gymnast names and scores factual public information. A small program checks it twice a day for new results from Colorado meets and the CGI travel meets on its list, and checks that every all-around matches its four events.</dd>
 <dt>ScoreCat: needs written permission</dt><dd>It has live scores, but bars automatic collection and republishing without written permission.</dd>
 <dt>MeetScoresOnline: not used</dt><dd>Its site notice prohibits scraping, and real-time results sit behind a paid pass. It has an API, which needs a key from them.</dd></dl>
-</div></section>
+</details></section>
 </main>
-<nav aria-label="Main"><div class="in"><a href="#following">Following</a><a href="#live">Meet</a><a href="#season">Season</a><a href="#schedule">Schedule</a></div></nav>
+<dialog id="add" aria-label="Follow a gymnast"><div class="dh"><div><h2>Follow a gymnast</h2><button class="btn" id="done" style="flex:none">Done</button></div><input class="find" id="q" type="search" placeholder="First name or level" aria-label="First name or level" autocomplete="off"><p style="font-size:15px;padding:4px 4px 0">Tap a name to follow. Tap again to stop.</p></div><div id="pick" style="padding:0 18px calc(24px + env(safe-area-inset-bottom,0px))"></div></dialog>
+<nav aria-label="Main"><div>
+<a href="#following"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></svg>Following</a>
+<a href="#live"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-7h6v7M9 20V6h6v14M15 20v-9h6v9M2 20h20"/></svg>Meet</a>
+<a href="#season"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 19C4 10 7.500 10 9 19c1.200-12 5.300-12 6.500 0 .9-6 3.600-6 5.500 0"/></svg>Season</a>
+<a href="#schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8.500 3v5M15.500 3v5"/></svg>Schedule</a>
+</div></nav>
 <script>
 {
-const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),f=(x,d=3)=>x==null?'–':x.toFixed(d);
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),f=x=>x==null?'–':x.toFixed(3),uniq=a=>[...new Set(a)];
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.800 6.300.8-4.600 4.400 1.200 6.300L12 17.200 6.400 20.300l1.200-6.300L3 9.600l6.300-.8z"/></svg>';
-let C,R,meet,stars=new Set(store.get('cgi-stars',[])),st={s:null,d:null,e:'aa'},shown=null,timer=0,last=null,snEv='aa',snWho='';
+let C,R,meet,stars=new Set(store.get('cgi-stars',[])),st={s:null,d:'cgi',e:'aa'},shown=null,timer=0,last=null,snEv='aa',snWho='',open=new Set,was='';
 const id=r=>[r.n,r.c,r.l].join('|'),EV=()=>C.events,all=()=>[{key:'aa',name:'All-around'},...EV()];
-// During a replay only the scores in `shown` count; otherwise everything does.
+// ---------- scores. During a replay only the ones in `shown` count.
 const val=(r,i)=>shown&&r.s===st.s&&r.m===meet.id&&!shown.has(r.i*4+i)?null:r.v[i];
 const total=r=>{const v=EV().map((_,i)=>val(r,i)).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0):null};
+const done=r=>EV().filter((_,i)=>val(r,i)!=null).length;
 const score=(r,k)=>k==='aa'?total(r):val(r,EV().findIndex(e=>e.key===k));
-const dk=r=>r.l+'|'+r.d,gk=r=>[r.m,r.s,r.l,r.d].join('|'),G=new Map,group=r=>G.get(gk(r));
+const dk=r=>r.l+'|'+r.d,gk=r=>[r.m,r.s,r.l,r.d].join('|'),G=new Map,group=r=>G.get(gk(r)),mt=r=>C.meets.find(m=>m.id===r.m);
 function place(r,k){const v=score(r,k);if(v==null)return null;if(!mt(r).full)return k==='aa'?r.p??null:null;const o=group(r).filter(x=>x!==r).map(x=>score(x,k)).filter(x=>x!=null),up=o.filter(x=>x>v+1e-6).length+1;return up+(o.some(x=>Math.abs(x-v)<1e-6)?'T':'')}
-const starBtn=r=>`<button class="star" data-star="${esc(id(r))}" aria-pressed="${stars.has(id(r))}" aria-label="Follow ${esc(r.n)}">${STAR}</button>`;
-const evs=(r,k)=>`<div class="ev">${EV().map((e,i)=>`<span class="${last===r.i*4+i?'new':k===e.key?'on':''}">${e.name}<b class="num">${f(val(r,i))}</b></span>`).join('')}</div>`;
-const chips=(el,list,cur)=>{$(el).innerHTML=list.map(([v,t])=>`<button data-v="${esc(v)}" aria-pressed="${String(v)===String(cur)}">${esc(t)}</button>`).join('')};
-const uniq=a=>[...new Set(a)];
-function board(){
-  $('mt').innerHTML=[...C.meets].reverse().map(m=>`<option value="${esc(m.id)}">${esc(m.short)}, ${esc(m.day)}</option>`).join('');$('mt').value=meet.id;$('divs').hidden=!meet.full;
-  const S=R.filter(r=>r.m===meet.id);
-  chips('sess',uniq(S.map(r=>r.s)).map(s=>[s,`Session ${s}: Level ${uniq(S.filter(r=>r.s===s).map(r=>r.l)).join(', ')}`]),st.s);
-  const Q=S.filter(r=>r.s===st.s),many=uniq(Q.map(r=>r.l)).length>1,D=meet.full?uniq(Q.map(dk)):[];chips('divs',[['cgi','CGI athletes'],...D.map(d=>{const [l,n]=d.split('|');return [d,many?`Level ${l} ${n}`:n]})],st.d);chips('evs',all().map(e=>[e.key,e.name]),st.e);
-  const L=S.filter(r=>r.s===st.s&&(st.d==='cgi'?r.c==='CGI':dk(r)===st.d)).sort((a,b)=>(score(b,st.e)??-1)-(score(a,st.e)??-1)||a.n.localeCompare(b.n));
-  const lv=uniq(L.map(r=>r.l)).join(', ');$('lh').textContent=st.d==='cgi'?`CGI in session ${st.s}`:`Level ${lv} ${st.d.split('|')[1]}`;
-  $('ls').textContent=(st.d==='cgi'?(meet.full?'The number on the left is her place in her own division. ':'CGI athletes only at this meet. The number on the left is her published all-around place in her division. '):`${L.length} athletes, ${L.filter(r=>r.c==='CGI').length} from CGI. `)+(st.e==='aa'?'':'Ranked by '+all().find(e=>e.key===st.e).name.toLowerCase()+'.');
-  $('board').innerHTML=L.map(r=>`<li class="row${r.c==='CGI'&&st.d!=='cgi'?' us':''}"><span class="rk num">${place(r,st.e)??'–'}</span><div><h3>${esc(r.n)}</h3><span class="club">${esc(st.d==='cgi'?`Level ${r.l} ${r.d}`:C.clubs[r.c]??'')}</span></div><span class="aa num">${f(score(r,st.e))}</span>${r.c==='CGI'?starBtn(r):'<span></span>'}${evs(r,st.e)}</li>`).join('');
-}
-// Each girl followed gets her own ribbon color, kept from visit to visit.
-const HUES=['#4a1f9e','#a3004f','#0b3d91','#8a3200','#005a5e','#0c1a08'],hues=store.get('cgi-colors',{});
-function hue(k){if(!stars.has(k))return HUES[5];if(hues[k]==null){const used=[...stars].map(s=>hues[s]);const i=HUES.findIndex((_,n)=>!used.includes(n));hues[k]=i<0?Object.keys(hues).length%HUES.length:i;store.set('cgi-colors',hues)}return HUES[hues[k]]}
-// Award rosette: gold, silver and bronze for the top three, white for the rest.
-const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th'),EDGE=(()=>{const P=k=>[24+20*Math.cos(k*Math.PI/7),24+20*Math.sin(k*Math.PI/7)],n=x=>x.toFixed(1);let d='M'+P(0).map(n).join(' ');for(let k=0;k<14;k++){const a=(k+.5)*Math.PI/7;d+=`Q${n(24+25.2*Math.cos(a))} ${n(24+25.2*Math.sin(a))} ${P(k+1).map(n).join(' ')}`}return d+'Z'})();
-const ros=(p,w)=>{const n=parseInt(p),c=['','#f4bd1a','#cfd5dc','#e09a62'][n]||'#eef7ea';return `<svg class="ros" viewBox="0 0 48 65" width="${w}" height="${w*1.35}" role="img" aria-label="${ord(n)} place"><path d="M14 36L9 63L17 58L23 64L25 40ZM34 36L39 63L31 58L25 64L23 40Z" fill="${c}" stroke="#0c1a08" stroke-width="1"/><path d="${EDGE}" fill="${c}" stroke="#0c1a08" stroke-width="1"/><circle cx="24" cy="24" r="15.500" fill="#fff"/><text x="24" y="29" text-anchor="middle" font-weight="800" font-size="14" fill="#0c1a08">${ord(n)}</text></svg>`};
-// Meets still to come, from the gym's schedule.
-const hr=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),dy=(t,o)=>new Date(t+'T12:00').toLocaleDateString('en-US',o);
-function next(){const t=new Date().toLocaleDateString('sv'),L=(C.schedule||[]).filter(w=>w.end>=t);$('next').innerHTML=L.length?''+L.map(w=>`<div class="card"><h3>${esc(w.name)}</h3><span class="club">${dy(w.start,{month:'short',day:'numeric'})} to ${dy(w.end,{month:'short',day:'numeric'})}, ${esc(w.place)}. ${w.levels.length>1?`Levels ${w.levels[0]} to ${w.levels.at(-1)}`:`Level ${w.levels[0]}`}.</span>${w.sessions?`<details><summary>CGI session times</summary><ul>${w.sessions.map(([a,b,l])=>`<li><b>${dy(a.slice(0,10),{weekday:'short'})} ${hr(a)} to ${hr(b)}</b> ${esc(l)}</li>`).join('')}</ul></details>`:''}</div>`).join(''):''}
-const ours=()=>{const m=new Map;for(const r of R)if(r.c==='CGI')m.set(id(r),[...(m.get(id(r))||[]),r]);return m};
-const now=a=>a.find(r=>r.m===meet.id)||a.at(-1);
-function following(){
-  const o=ours(),F=[...stars].filter(k=>o.has(k)),on=onNow(meet);$('fs').textContent=F.length?'':'Star a girl below. Her scores will then open here first, in her own color.';
-  $('mine').innerHTML=F.map(k=>{const h=o.get(k),r=h.find(x=>x.m===meet.id),c=hue(k),x=r||h[0],band=`<div class="band"><h2>${esc(x.n)}</h2><span>Level ${x.l}${r?' '+esc(r.d):''}</span>${starBtn(x)}</div>`;
-    if(!r)return `<section class="girl" style="--her:${c}">${band}<p>No scores at ${esc(meet.short)}. <a href="#season">See her season</a></p></section>`;
-    const p=place(r,'aa'),n=r.v.filter((_,i)=>val(r,i)!=null).length,busy=on||shown;
-    const cells=EV().map((e,i)=>{const v=val(r,i),q=v==null?null:place(r,e.key);return `<span class="${last===r.i*4+i?'new':''}">${e.name}<b class="num">${f(v)}</b>${q==null?'':parseInt(q)<4?ros(q,40):ord(parseInt(q))}</span>`}).join('');
-    return `<section class="girl" style="--her:${c}">${band}${n?`<p class="big num">${f(total(r))}</p>`:''}<p><b>${!n?(busy?'Waiting for her first score':'No scores posted'):n<4?(busy?`After ${n} event${n===1?'':'s'}`:`${n} of 4 events posted`):p?`${/T/.test(p)?'Tied for ':''}${ord(parseInt(p))} of ${group(r).filter(y=>total(y)!=null).length} in her division`:''}</b></p><div class="ev">${cells}</div></section>`}).join('')+(F.length?`<a class="go" href="#live">See the full leaderboard</a>`:'');pick()}
-function pick(){const q=$('q').value.trim().toLowerCase();
-  $('pick').innerHTML=[...ours().values()].map(now).filter(r=>!stars.has(id(r))&&(`${r.n} level ${r.l}`).toLowerCase().includes(q)).sort((a,b)=>a.l-b.l||a.n.localeCompare(b.n)).map(r=>`<li class="row"><span class="rk num">L${r.l}</span><h3>${esc(r.n)}</h3><span></span>${starBtn(r)}</li>`).join('')||'<li class="card">No CGI athlete matches that.</li>'}
+const ord=n=>{n=parseInt(n);return n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th')};
 // A missing event means "not posted", never zero: an all-around needs all four events before it is compared.
-const sv=(r,k)=>{const v=k==='aa'?(r.v.every(x=>x!=null)?r.v.reduce((a,b)=>a+b):null):r.v[EV().findIndex(e=>e.key===k)];return v??null};
-const mt=r=>C.meets.find(m=>m.id===r.m),sg=x=>x==null?'–':(x>=0?'+':'−')+Math.abs(x).toFixed(3);
-function season(){
-  const o=ours(),keys=[...o.keys()].sort((a,b)=>(stars.has(b)-stars.has(a))||o.get(a)[0].l-o.get(b)[0].l||a.localeCompare(b));
-  if(!snWho)snWho=[...stars].find(k=>o.has(k))||keys[0];
-  $('who').innerHTML=keys.map(k=>{const r=o.get(k)[0];return `<option value="${esc(k)}">${esc(r.n)}, Level ${r.l}${stars.has(k)?' (following)':''}</option>`}).join('');$('who').value=snWho;
-  const M=[...o.get(snWho)].sort((a,b)=>C.meets.indexOf(mt(a))-C.meets.indexOf(mt(b))),nm=all().find(e=>e.key===snEv).name;
-  const pts=k=>M.map(r=>({t:mt(r).short,y:mt(r).day,v:sv(r,k)})).filter(p=>p.v!=null),ch=k=>{const p=pts(k);return p.length>1?p.at(-1).v-p[0].v:null},P=pts(snEv),dl=ch(snEv);
-  const gaps=M.map(r=>{const x=EV().filter((e,i)=>r.v[i]==null).map(e=>e.name.toLowerCase());return x.length?`${mt(r).short}: no ${x.length===4?'scores':x.join(', ')} posted.`:''}).filter(Boolean);
-  let H='';document.documentElement.style.setProperty('--her',hue(snWho));
-  if(P.length){const b=P.reduce((a,p)=>p.v>a.v?p:a);H+=`<p style="margin-top:14px"><b>${nm}:</b> best ${f(b.v)} at ${esc(b.t)}, ${esc(b.y)}.${dl==null?'':` ${sg(dl)} since ${esc(P[0].t)}.`}</p>`}
-  if(gaps.length)H+=`<p class="note">${esc(gaps.join(' '))} Missing events are left out of the comparison, not counted as zero.</p>`;
-  if(P.length>1)H+=`<div class="floor"><svg id="chart" role="img" aria-label="${nm} by meet: ${P.map(p=>esc(p.t)+' '+f(p.v)).join(', ')}"></svg></div>`;
-  H+='<div class="tiles">'+all().map(e=>{const p=pts(e.key),d=ch(e.key);return `<button class="tile" data-ev="${e.key}" aria-pressed="${e.key===snEv}"><span>${e.name}<span>${d==null?'':sg(d)}</span></span><b class="num">${f(p.at(-1)?.v)}</b></button>`}).join('')+'</div><p>Latest score, and the change since her first meet. Tap one to see it on the floor.</p>';
-  const W4=M.map(r=>[r,r.v.every(x=>x!=null)?r.p??place(r,'aa'):null]).filter(x=>x[1]);if(W4.length)H+='<h2>All-around places</h2><div class="wall">'+W4.map(([r,p])=>`<div>${ros(p,54)}${esc(mt(r).short.replace(' Spectacular','').replace(' Fall Festival',''))}</div>`).join('')+'</div>';
-  H+='<h2>Meet by meet</h2>'+M.map(r=>{const p=r.p??place(r,'aa'),t=r.v.filter(x=>x!=null),full=t.length===4;return `<div class="card"><div class="top"><div><h3>${esc(mt(r).name)}</h3><span class="club">${esc(mt(r).dates)}, ${esc(r.d)}${p&&full?', place '+esc(p):''}</span></div><span class="num">${full?f(sv(r,'aa')):'–'}</span></div><div class="ev">${EV().map((e,i)=>`<span class="${snEv===e.key?'on':''}">${e.name}<b class="num">${f(r.v[i])}</b></span>`).join('')}</div></div>`}).join('');
-  const r=[...M].reverse().find(x=>mt(x).full&&x.v.some(v=>v!=null));
-  if(r&&r.v.some(x=>x!=null)){const g=group(r);H+=`<h2>Against her division</h2><p>${esc(mt(r).short)}, Level ${r.l} ${esc(r.d)}. Bar: her score. Upright line: the division average. The scale runs from 7.0 to 10.0.</p>`+EV().map((e,i)=>{const x=g.map(y=>y.v[i]).filter(y=>y!=null),av=x.reduce((a,b)=>a+b,0)/x.length,w=n=>Math.max(0,Math.min(100,(n-7)/3*100));return `<div class="avg"><b>${e.name}</b><div class="track" role="img" aria-label="${f(r.v[i])}, division average ${f(av)}">${r.v[i]==null?'':`<i style="width:${w(r.v[i])}%"></i>`}<u style="left:${w(av)}%"></u></div><span class="num" style="font-size:21px">${f(r.v[i])}</span></div>`}).join('')}
-  $('sn').innerHTML=H;const s=$('chart');if(!s)return;
-  // Her season as a tumbling pass: a landing at each meet, higher for a better score.
-  const W=s.clientWidth||330,V=P.map(p=>p.v),lo=Math.min(...V),hi=Math.max(...V),X=i=>32+i*(W-64)/(V.length-1),Y=v=>hi===lo?140:206-(v-lo)/(hi-lo)*140,few=V.length<8,show=i=>few||i===0||i===V.length-1||V[i]===hi||V[i]===lo;
-  s.setAttribute('viewBox',`0 0 ${W} 300`);
-  s.innerHTML=V.slice(1).map((v,i)=>`<path d="M${X(i)} ${Y(V[i])}Q${(X(i)+X(i+1))/2} ${Math.min(Y(V[i]),Y(v))-46} ${X(i+1)} ${Y(v)}" fill="none" stroke="#fff" stroke-width="4"/>`).join('')+V.map((v,i)=>{const w=P[i].y.split(' '),b=v===hi;return `<circle cx="${X(i)}" cy="${Y(v)}" r="${b?11:8}" fill="var(--her)"/>${show(i)?`<text text-anchor="middle" font-weight="800" font-size="${b?16:14}" letter-spacing="-.4" x="${X(i)}" y="${Y(v)+29}">${f(v)}</text>`:''}<text text-anchor="middle" font-weight="500" font-size="14" x="${X(i)}" y="268">${esc(w[0])}</text><text text-anchor="middle" font-weight="500" font-size="14" x="${X(i)}" y="285">${esc(w.slice(1).join(' '))}</text>`}).join('')}
-const views=['following','live','season','schedule'];
-const cur=()=>{const h=location.hash.slice(1);return views.includes(h)?h:h==='sources'?'schedule':stars.size?'following':'live'};
-function draw(){const v=cur();views.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('mname').textContent=v==='season'?`Season ${C.season}`:v==='schedule'?'Coming up':meet.name;$('mmeta').textContent=v==='season'?`${C.meets.length} meets so far, updated ${new Date(C.updated+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}`:v==='schedule'?'From the CGI meet schedule':`${meet.dates}, ${meet.place}`;$('livebar').hidden=v==='season'||v==='schedule'||v==='following'&&!timer&&!onNow(meet)||!meet.full;const on=onNow(meet);$('play').hidden=on;$('fill').parentElement.hidden=on;if(!timer)$('stat').textContent=on?`Live. Newest scores ${C.updated_at?new Date(C.updated_at).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'not in yet'}`:'Final';({live:board,following,season,schedule:next})[v]()}
+const sv=(r,k)=>{const v=k==='aa'?(r.v.every(x=>x!=null)?r.v.reduce((a,b)=>a+b):null):r.v[EV().findIndex(e=>e.key===k)];return v??null},sg=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(3);
+const ours=()=>{const m=new Map;for(const r of R)if(r.c==='CGI')m.set(id(r),[...(m.get(id(r))||[]),r]);return m};
+const onNow=m=>(C.schedule||[]).some(w=>{const t=new Date().toLocaleString('sv',{timeZone:w.tz}).replace(' ','T'),d=t.slice(0,10),h=t.slice(11);return m.name.toLowerCase().includes(w.match.toLowerCase())&&new Date(w.start)-new Date(m.start||0)<4.5*864e5&&(w.sessions?w.sessions.some(([a,b])=>a<=t&&t<b):d>=w.start&&d<=w.end&&h>='08'&&h<'21')});
+const busy=()=>!!shown||onNow(meet);
+// ---------- drawings
+const ICO={aa:'<path d="M12 4a8 8 0 0 1 8 8M20 14.500A8 8 0 0 1 14.500 20M12 20a8 8 0 0 1-8-8M4 9.500A8 8 0 0 1 9.500 4"/>',vt:'<path d="M3 10.500C6 7 14 6 21 7.500V11H3zM9 11v8M15 11v8M6.500 19.500h11"/>',ub:'<path d="M2.500 5h11M4.500 5v15M11.500 5v15M11.500 11.500h10M19.500 11.500V20M3 20h3M10 20h3M18 20h3"/>',bb:'<path d="M2 9h20v3H2zM6 12l-2 8M18 12l2 8"/>',fx:'<path d="M7.500 6h9L22 19H2zM7.500 6L22 19"/>'};
+const ico=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+const starBtn=r=>`<button class="star" data-star="${esc(id(r))}" aria-pressed="${stars.has(id(r))}" aria-label="Follow ${esc(r.n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></svg></button>`;
+// Each gymnast followed gets a color, kept from visit to visit.
+const HUES=['#5a2bd0','#c4125f','#1450cf','#b8410b','#00717c','#0d3512'],hues=store.get('cgi-colors',{});
+function hue(k){if(!stars.has(k))return HUES[5];if(hues[k]==null){const used=[...stars].map(s=>hues[s]),i=HUES.findIndex((_,n)=>!used.includes(n));hues[k]=i<0?Object.keys(hues).length%HUES.length:i;store.set('cgi-colors',hues)}return HUES[hues[k]]}
+// Pleated award rosette. Gold, silver, bronze, then white.
+const PL=(()=>{const N=22,p=(r,k)=>[(40+r*Math.cos(k*Math.PI/N)).toFixed(1),(40+r*Math.sin(k*Math.PI/N)).toFixed(1)].join(' ');let a='',b='';for(let k=0;k<N*2;k+=2){a+=`M40 40L${p(36,k)}L${p(39,k+.5)}L${p(36,k+1)}Z`;b+=`M40 40L${p(36,k+1)}L${p(39,k+1.5)}L${p(36,k+2)}Z`}return[a,b]})();
+const ros=(pl,w)=>{const n=parseInt(pl),[a,b,c]=[,['#ffd23e','#e5a90c','#fff3c4'],['#e8edf1','#b9c4cd','#fff'],['#f0a873','#cd7a3f','#ffe6d4']][n]||['#ffffff','#d5e6cf','#fff'];return `<svg viewBox="0 0 80 112" width="${w}" height="${w*1.4}" role="img" aria-label="${ord(n)} place"><path d="M24 58L14 108L27 100L36 111L42 62Z" fill="${b}"/><path d="M56 58L66 108L53 100L44 111L38 62Z" fill="${a}"/><path d="${PL[0]}" fill="${a}"/><path d="${PL[1]}" fill="${b}"/><circle cx="40" cy="40" r="25" fill="${b}"/><circle cx="40" cy="40" r="22.500" fill="${c}"/><text x="40" y="${n>9?47:49}" text-anchor="middle" font-family="Anybody" font-weight="900" style="font-stretch:${n>9?70:100}%" font-size="${n>9?21:27}" fill="#07210b">${n}</text></svg>`};
+// Four events as one tumbling pass. A higher score is a higher flight.
+function flight(r){const W=360,cw=W/4,by=150,h=v=>24+Math.max(0,Math.min(1,(v-7.5)/2.5))*92;let o=`<path d="M46 118H314L372 172H-12Z" fill="#ffffff1c" stroke="#ffffff66" stroke-width="2"/><path d="M46 118L372 172M314 118L-12 172" stroke="#ffffff26" stroke-width="1.500"/>`;
+  EV().forEach((e,i)=>{const v=val(r,i),x0=i*cw+4,x1=(i+1)*cw-4,x=(x0+x1)/2,H=v==null?22:h(v);
+    o+=v==null?`<path d="M${x0} ${by}Q${x} ${by-2*H} ${x1} ${by}" fill="none" stroke="#ffffff80" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>`:`<path class="arc" pathLength="1" style="--i:${i}" d="M${x0} ${by}Q${x} ${by-2*H} ${x1} ${by}"/><g class="hit" style="--i:${i}"><text x="${x}" y="${by-H-11}" text-anchor="middle" font-size="25">${f(v)}</text></g>`});
+  for(let i=0;i<5;i++)o+=`<ellipse cx="${Math.min(W-6,Math.max(6,i*cw))}" cy="${by}" rx="6.500" ry="3.200" fill="#fff"/>`;
+  return `<svg class="pass" viewBox="0 0 ${W} 166" role="img" aria-label="${EV().map((e,i)=>e.name+' '+f(val(r,i))).join(', ')}">${o}</svg>`}
+// Where a score sits in the division: one tick for each athlete.
+function field(r,k,dark){const v=score(r,k),a=group(r).map(x=>score(x,k)).filter(x=>x!=null),lo=Math.min(...a),hi=Math.max(...a),X=y=>hi===lo?50:4+(y-lo)/(hi-lo)*92,c=dark?'#fff':'#07210b';return `<svg class="f" viewBox="0 0 100 34" preserveAspectRatio="none" role="img" aria-label="${f(v)}. The division runs from ${f(lo)} to ${f(hi)}."><path d="M0 17H100" stroke="${c}" stroke-opacity=".28" stroke-width="2" vector-effect="non-scaling-stroke"/>${a.map(y=>`<path d="M${X(y).toFixed(1)} 10V24" stroke="${c}" stroke-opacity=".6" stroke-width="2.500" vector-effect="non-scaling-stroke"/>`).join('')}<path d="M${X(v).toFixed(1)} 17v.01" stroke="${dark?'#fff':'#fff'}" stroke-width="25" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M${X(v).toFixed(1)} 17v.01" stroke="${dark?'#ffd23e':'var(--her)'}" stroke-width="18" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`}
+// Stretch the type until it fills the line, as far as the typeface goes; then change size.
+function fit(root){root.querySelectorAll('.fit').forEach(el=>{const s=el.firstElementChild||el.appendChild(document.createElement('span')),W=()=>{const c=getComputedStyle(el);return el.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)},max=+el.dataset.max||80,w=W();if(!w)return;
+  el.style.transition='none';let px=max,at=(z,p)=>{el.style.fontStretch=z+'%';el.style.fontSize=p+'px';return s.getBoundingClientRect().width};
+  let nat=at(50,px);if(nat>w)px=Math.floor(px*w/nat);let lo=50,hi=150;for(let i=0;i<8;i++){const m=(lo+hi)/2;at(m,px)>w?hi=m:lo=m}
+  if(entering){at(50,px);el.offsetWidth;el.style.transition='';el.style.fontStretch=lo+'%'}else at(lo,px)})}
+let entering=false;
+// ---------- following
+const chips=q=>{const o=[...ours().values()].map(h=>h.at(-1)).filter(r=>`${r.n} level ${r.l}`.toLowerCase().includes(q)).sort((a,b)=>a.l-b.l||a.n.localeCompare(b.n));return uniq(o.map(r=>r.l)).map(l=>`<div class="lvl"><h3>Level ${l}</h3>${o.filter(r=>r.l===l).map(r=>`<button class="chip" style="--her:${hue(id(r))}" data-star="${esc(id(r))}" aria-pressed="${stars.has(id(r))}">${esc(r.n)}</button>`).join('')}</div>`).join('')||'<p style="padding:14px 0">No CGI athlete matches that. Gymnasts appear here after their first scores of the season.</p>'};
+function pick(){$('pick').innerHTML=chips($('q').value.trim().toLowerCase())}
+function following(){const o=ours(),F=[...stars].filter(k=>o.has(k)),el=$('v-following'),keep=el.querySelector('.deck')?.scrollLeft||0;
+  if(!F.length){el.innerHTML=`<div class="w"><p class="ask fit dis" data-max="78"><span>Who are you</span></p><p class="fit dis" data-max="78"><span>cheering for?</span></p><p style="margin:18px 0 10px;font-size:17px">Tap a gymnast. Those scores will be the first thing you see.</p>${chips('')}</div>`;return fit(el)}
+  el.innerHTML=`<div class="deck${F.length>1?' many':''}">${F.map(k=>{const h=o.get(k),r=h.find(x=>x.m===meet.id),x=r||h.at(-1),c=hue(k);
+    if(!r)return `<article class="gym" style="--her:${c}"><div class="div">Level ${x.l}</div><h2 class="fit dis name" data-max="64" style="padding-right:0"><span>${esc(x.n)}</span></h2><p class="say">No scores at ${esc(meet.short)}. Last meet: ${esc(mt(x).short)}.</p><div class="act" style="padding-bottom:20px"><a class="btn lite" href="#season" data-go="${esc(k)}">See the season</a></div></article>`;
+    const n=done(r),p=n===4?place(r,'aa'):null,g=group(r).map(total).filter(v=>v!=null),t=total(r),gap=Math.max(...g)-t,before=h.slice(0,h.indexOf(r)),am=n===4&&before.length&&before.every(y=>(sv(y,'aa')??0)<t);
+    return `<article class="gym" style="--her:${c}"><div class="div">Level ${r.l}${r.d==='N/A'?'':' '+esc(r.d)}</div><h2 class="fit dis name" data-max="64"${p?'':' style="padding-right:0"'}><span>${esc(r.n)}</span></h2>${p?`<div class="pin">${ros(p,88)}</div>`:''}
+    ${n?`<p class="fit dis aa" data-max="128"><span>${f(t)}</span></p>`:''}<p class="say">${!n?`<b>${busy()?'Waiting for the first score':'No scores posted'}</b>`:n<4?`<b>${busy()?`After ${n} event${n>1?'s':''}`:`${n} of 4 events posted`}</b>`:`<b>${/T/.test(p)?'Tied for ':''}${ord(p)} of ${g.length}</b><span>${gap>1e-6?gap.toFixed(3)+' from first':'Top of the division'}</span>${am?'<b class="best">Best all-around yet</b>':''}`}</p>
+    ${p&&g.length>3?`<div class="field">${field(r,'aa',true)}<p aria-hidden="true"><span>${ord(g.length)}</span><span>1st</span></p></div>`:''}${flight(r)}
+    <div class="evs">${EV().map((e,i)=>{const v=val(r,i),q=v==null?null:place(r,e.key),b=v!=null&&before.length&&before.every(y=>(y.v[i]??0)<v);return `<div>${ico(e.key)}<span>${e.name}</span>${q?`<span class="${parseInt(q)<4?'tag t'+parseInt(q):''}">${ord(q)}</span>`:'<span>–</span>'}${b?'<span class="best">Best yet</span>':''}</div>`}).join('')}</div></article>`}).join('')}</div>
+  <div class="w"><div class="act"><button class="btn lite" id="more">Add or remove</button><a class="btn" href="#live">Leaderboard</a></div></div>`;
+  el.querySelector('.deck').scrollLeft=keep;fit(el)}
+// ---------- meet
+const seg=(cur)=>all().map(e=>`<button data-v="${e.key}" aria-pressed="${e.key===cur}">${ico(e.key)}${e.key==='aa'?'All':e.name}</button>`).join('');
+const row=(r,rk,sub,top)=>{const k=id(r),v=score(r,st.e),us=r.c==='CGI';return `<details class="r${us&&st.d!=='cgi'?' us':''}" data-k="${esc(k)}"${open.has(k)?' open':''}><summary><span class="rk dis">${rk}</span><span class="nm"><b>${esc(r.n)}</b><span>${sub}</span></span><span class="sc"><b class="dis">${f(v)}</b><span>${v!=null&&top!=null&&top-v>1e-6?'−'+(top-v).toFixed(3):''}</span></span></summary><div class="in">${EV().map((e,i)=>`<span class="${last===r.i*4+i?'new':''}">${e.name}<b class="dis">${f(val(r,i))}</b></span>`).join('')}${us?starBtn(r):'<span></span>'}</div></details>`};
+function board(){
+  $('mt').innerHTML=[...C.meets].reverse().map(m=>`<option value="${esc(m.id)}">${esc(m.short)}, ${esc(m.day)}</option>`).join('');$('mt').value=meet.id;$('mt-t').innerHTML=`<span>${esc(meet.short)}</span>`;
+  const S=R.filter(r=>r.m===meet.id),by=(a,b)=>(score(b,st.e)??-1)-(score(a,st.e)??-1)||a.n.localeCompare(b.n),nm=x=>`Level ${x.l}${x.d==='N/A'?'':' '+x.d}`;
+  $('dv').innerHTML='<option value="cgi">All CGI gymnasts</option>'+(meet.full?uniq(S.map(r=>r.s)).map(s=>`<optgroup label="Session ${s}">${uniq(S.filter(r=>r.s===s).map(gk)).map(g=>`<option value="${esc(g)}">${esc(nm(G.get(g)[0]))}</option>`).join('')}</optgroup>`).join(''):'');
+  if(st.d!=='cgi'&&!S.some(r=>gk(r)===st.d))st.d='cgi';$('dv').value=st.d;$('dv-t').textContent=st.d==='cgi'?'All CGI gymnasts':nm(G.get(st.d)[0])+', session '+G.get(st.d)[0].s;$('evs').innerHTML=seg(st.e);
+  let H='';
+  if(st.d==='cgi'){const o=S.filter(r=>r.c==='CGI');H=uniq(o.map(r=>r.l)).sort((a,b)=>a-b).map(l=>`<div class="paper"><h3>Level ${l}</h3>${o.filter(r=>r.l===l).sort(by).map(r=>{const p=place(r,st.e),n=parseInt(p);return row(r,p==null?'–':n<4&&!busy()?`<span class="medal">${ros(p,32)}</span>`:n,`${r.d==='N/A'?'':esc(r.d)}${p&&meet.full?`, ${/T/.test(p)?'tied ':''}${ord(p)} of ${group(r).filter(x=>score(x,st.e)!=null).length}`:''}`)}).join('')}</div>`).join('')}
+  else{const L=[...G.get(st.d)].sort(by),top=score(L[0],st.e),P=!busy()&&L.length>4&&score(L[2],st.e)!=null?[L[1],L[0],L[2]]:[],ht=[0,150,122,98];
+    if(P.length)H='<div class="podium">'+P.map(r=>{const n=Math.min(3,parseInt(place(r,st.e)));return `<div class="step${r.c==='CGI'?' us':''}" style="--her:${hue(id(r))}"><div class="who">${esc(r.n)}</div><small>${esc(C.clubs[r.c]??'')}</small><div class="block" style="height:${ht[n]}px"><span class="dis" style="font-size:${[0,74,58,46][n]}px">${n}</span><b class="dis">${f(score(r,st.e))}</b></div></div>`}).join('')+'</div>';
+    H+=`<div class="paper">${(P.length?L.slice(3):L).map(r=>row(r,(place(r,st.e)??'–').toString().replace('T',''),esc(C.clubs[r.c]??''),top)).join('')}</div>`}
+  $('board').innerHTML=H;fit($('v-live'))}
+// ---------- season
+function season(){const o=ours(),keys=[...o.keys()].sort((a,b)=>(stars.has(b)-stars.has(a))||o.get(a)[0].l-o.get(b)[0].l||a.localeCompare(b)),el=$('v-season');if(!o.has(snWho))snWho=keys[0];
+  const M=[...o.get(snWho)].sort((a,b)=>C.meets.indexOf(mt(a))-C.meets.indexOf(mt(b))),me=M[0],nm=all().find(e=>e.key===snEv).name,c=hue(snWho);
+  const P=M.map(r=>({t:mt(r).short,y:mt(r).day,v:sv(r,snEv)})).filter(p=>p.v!=null),b=P.length?P.reduce((a,p)=>p.v>a.v?p:a):null,ch=P.length>1?P.at(-1).v-P[0].v:null;
+  let H=`<div class="sea" style="--her:${c}"><label class="sel big" style="margin-top:0"><span class="fit dis" data-max="62"><span>${esc(me.n)}</span></span><span class="down"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></span><select id="who" aria-label="Athlete">${keys.map(k=>{const r=o.get(k)[0];return `<option value="${esc(k)}">${esc(r.n)}, Level ${r.l}${stars.has(k)?' (following)':''}</option>`}).join('')}</select></label>
+  <div class="seg" id="sev" role="group" aria-label="Event">${seg(snEv)}</div>${b?`<div class="sum"><span class="dis" style="font-size:66px;font-stretch:${snEv==='aa'?88:110}%">${f(b.v)}</span><p>${P.length>1?`Best ${nm.toLowerCase()}, at ${esc(b.t)}${ch?`. ${sg(ch)} since ${esc(P[0].t)}`:''}`:`${nm} at ${esc(b.t)}`}</p></div>`:`<p style="padding:18px 0">No ${nm.toLowerCase()} scores posted yet.</p>`}<svg id="chart" role="img" aria-label="${nm} by meet: ${P.map(p=>esc(p.t)+' '+f(p.v)).join(', ')}"></svg></div>`;
+  const W=M.map(r=>[r,r.v.every(x=>x!=null)?r.p??place(r,'aa'):null]).filter(x=>x[1]).reverse();
+  if(W.length)H+=`<h2 class="lead">Ribbons</h2><div class="rail"></div><div class="rack" tabindex="0" role="group" aria-label="All-around places, newest first">${W.map(([r,p],i)=>`<div style="--i:${i}">${ros(p,70)}<br>${esc(mt(r).short.replace(/ (Spectacular|Fall Festival)/,''))}</div>`).join('')}</div>`;
+  const top=all().map(e=>Math.max(...M.map(r=>sv(r,e.key)??0)));
+  H+=`<h2 class="lead">Every meet</h2><div class="paper" style="--her:${c}"><table><thead><tr><th scope="col" style="width:31%"></th>${EV().map(e=>`<th scope="col">${ico(e.key)}${e.name}</th>`).join('')}<th scope="col">${ico('aa')}All</th></tr></thead><tbody>${[...M].reverse().map(r=>`<tr><th scope="row">${esc(mt(r).short.replace(/ (Spectacular|Fall Festival)/,''))}<small>${esc(mt(r).day)}</small></th>${[...EV(),{key:'aa'}].map((e,i)=>{const v=sv(r,e.key);return `<td class="${v!=null&&M.length>1&&v===top[(i+1)%5]?'hi':''}"><span>${f(v)}</span></td>`}).join('')}</tr>`).join('')}</tbody></table></div><p style="margin-top:10px;font-size:15px">The best score on each event is in color. A dash means no score was posted, and those meets are left out of comparisons.</p>`;
+  const r=[...M].reverse().find(x=>mt(x).full&&x.v.some(v=>v!=null)&&group(x).length>3);
+  if(r)H+=`<h2 class="lead">In the division</h2><p>${esc(mt(r).short)}, Level ${r.l} ${esc(r.d)}. One tick for each athlete, best on the right.</p><div class="paper" style="--her:${c};padding-block:12px">${EV().map((e,i)=>r.v[i]==null?'':`<div class="vs">${ico(e.key)}${field(r,e.key)}<b class="dis">${f(r.v[i])}</b></div>`).join('')}</div>`;
+  el.innerHTML=H;$('who').value=snWho;fit(el);
+  const s=$('chart');if(P.length<2){s.remove();el.querySelector('.sea').style.paddingBottom='20px';return}
+  const w=s.clientWidth||330,V=P.map(p=>p.v),lo=Math.min(...V),hi=Math.max(...V),Hh=290,X=i=>30+i*(w-60)/(V.length-1),Y=v=>hi===lo?120:186-(v-lo)/(hi-lo)*118,few=V.length<8,sh=i=>few||!i||i===V.length-1||V[i]===hi||V[i]===lo;
+  s.setAttribute('viewBox',`0 0 ${w} ${Hh}`);s.setAttribute('class','pass');s.style.cssText=`width:100%;margin:0;height:${Hh}px;overflow:visible`;
+  s.innerHTML=`<path d="M36 206H${w-36}L${w+30} ${Hh+10}H-30Z" fill="#ffffff1c" stroke="#ffffff66" stroke-width="2"/>`+V.map((v,i)=>`<path d="M${X(i)} ${Y(v)}V226" stroke="#ffffff40" stroke-width="2"/><ellipse cx="${X(i)}" cy="227" rx="7" ry="3" fill="#ffffff80"/>`).join('')+V.slice(1).map((v,i)=>`<path class="arc" pathLength="1" style="--i:${i*.8}" d="M${X(i)} ${Y(V[i])}Q${(X(i)+X(i+1))/2} ${Math.min(Y(V[i]),Y(v))-50} ${X(i+1)} ${Y(v)}"/>`).join('')+V.map((v,i)=>{const [m,d]=P[i].y.split(' '),t=v===hi;return `<circle cx="${X(i)}" cy="${Y(v)}" r="${t?9:6}" fill="${t?'#ffd23e':'#fff'}"/>${sh(i)?`<text text-anchor="middle" font-size="${t?18:15}" style="font-stretch:${few?64:78}%;paint-order:stroke;stroke:${c};stroke-width:5px" x="${X(i)}" y="${Y(v)+26}">${f(v)}</text>`:''}<text text-anchor="middle" style="font:600 14px 'Instrument Sans'" x="${X(i)}" y="252">${m}</text><text text-anchor="middle" style="font:700 15px 'Instrument Sans'" x="${X(i)}" y="270">${d}</text>`}).join('')}
+// ---------- schedule
+const hr=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),dy=(t,o)=>new Date(t+'T12:00').toLocaleDateString('en-US',o);
+function next(){const t=new Date().toLocaleDateString('sv'),L=(C.schedule||[]).filter(w=>w.end>=t);if(!L.length){$('next').innerHTML='<p class="fit dis days"><span>Off season</span></p>';return fit($('next'))}
+  const a=L[0],n=Math.round((new Date(a.start+'T12:00')-new Date(t+'T12:00'))/864e5),mine=[...stars].map(k=>[k,+k.split('|')[2]]);
+  $('next').innerHTML=`<p class="fit dis days" data-max="150"><span>${n>0?`${n} day${n>1?'s':''}`:'Today'}</span></p><p style="font-size:19px;font-weight:600;margin:12px 0 4px">${n>0?`until the ${esc(a.name)}, ${esc(a.place)}`:`${esc(a.name)}, ${esc(a.place)}`}</p><div class="paper">${L.map(w=>`<div class="stop"><div class="d">${dy(w.start,{month:'short'})}<b class="dis">${dy(w.start,{day:'numeric'})}</b>to ${w.end.slice(5,7)===w.start.slice(5,7)?dy(w.end,{day:'numeric'}):dy(w.end,{month:'short',day:'numeric'})}</div><div><h3>${esc(w.name)}</h3><p>${esc(w.place)}. ${w.levels.length>1?`Levels ${w.levels[0]} to ${w.levels.at(-1)}`:`Level ${w.levels[0]}`}</p>${w.sessions?`<ul>${w.sessions.map(([s,e,l])=>{const nums=l.match(/\d+/g).map(Number),K=mine.filter(m=>nums.includes(m[1])),k=K[0];return `<li${k?` class="hers" style="--her:${hue(k[0])}"`:''}><span>${esc(l)}${k?'<br>'+K.map(m=>esc(m[0].split('|')[0])).join(', '):''}</span><span style="white-space:nowrap">${dy(s.slice(0,10),{weekday:'short'})} ${hr(s)}</span></li>`}).join('')}</ul>`:''}</div></div>`).join('')}</div>`;fit($('next'))}
+// ---------- shell
+const views=['following','live','season','schedule'],cur=()=>{const h=location.hash.slice(1);return views.includes(h)?h:'following'};
+function draw(){const v=cur(),on=onNow(meet);entering=v+meet.id!==was;was=v+meet.id;views.forEach(x=>$('v-'+x).hidden=x!==v);
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('mname').textContent=v==='season'||v==='schedule'?'CGI Meet Scores':v==='live'?meet.dates:meet.short;$('mmeta').textContent=v==='season'||v==='schedule'?`Season ${C.season}`:v==='live'?meet.place:meet.dates;
+  $('pill').hidden=v==='season'||v==='schedule';$('pill').className='pill'+(on||timer?' on':'');if(!timer)$('pill').textContent=on?(C.updated_at?'Live, '+new Date(C.updated_at).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'Live'):'Final';
+  $('livebar').hidden=!meet.full||on;if(entering){document.body.classList.add('on-enter');clearTimeout(draw.t);draw.t=setTimeout(()=>document.body.classList.remove('on-enter'),2600)}
+  ({following,live:board,season,schedule:next})[v]();entering=false}
 // Replay: divisions rotate through the four events together. The order is made up; the scores are real.
-function stop(){clearInterval(timer);timer=0;shown=null;last=null;$('play').textContent='Replay as live';$('stat').textContent='Final';$('fill').style.width=0;$('feed').hidden=true;draw()}
+function stop(){clearInterval(timer);timer=0;shown=null;last=null;$('play').textContent='Replay this session';$('stat').textContent='';$('fill').style.width=0;$('feed').hidden=true;draw()}
 function play(){
   if(timer)return stop();
+  if(st.d!=='cgi')st.s=G.get(st.d)[0].s;else{const n={};for(const r of R)if(r.m===meet.id&&r.c==='CGI')n[r.s]=(n[r.s]||0)+(stars.has(id(r))?100:1);st.s=+Object.keys(n).sort((a,b)=>n[b]-n[a])[0]}
   const S=R.filter(r=>r.m===meet.id&&r.s===st.s),D=uniq(S.map(dk)),Q=[];
   for(let t=0;t<4;t++){const by=D.map((d,j)=>S.filter(r=>dk(r)===d&&r.v[(j+t)%4]!=null).sort((a,b)=>(a.i*7919+t*31)%101-(b.i*7919+t*31)%101).map(r=>[r,(j+t)%4,t]));for(let k=0;by.some(b=>k<b.length);k++)by.forEach(b=>b[k]&&Q.push(b[k]))}
   shown=new Set;let n=0;$('play').textContent='Stop replay';
-  timer=setInterval(()=>{if(n>=Q.length)return stop();const [r,e,t]=Q[n++];last=r.i*4+e;shown.add(last);$('fill').style.width=n/Q.length*100+'%';$('stat').textContent=`Rotation ${t+1} of 4`;
-    if(r.c==='CGI'){$('feed').hidden=false;$('feed').textContent=`${r.n}: ${f(r.v[e])} on ${EV()[e].name.toLowerCase()}, place ${place(r,EV()[e].key)} so far`}draw()},260);draw()}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.star){const k=b.dataset.star;stars.has(k)?stars.delete(k):stars.add(k);store.set('cgi-stars',[...stars]);draw()}
-  else if(b.dataset.ev){snEv=b.dataset.ev;season()}
-  else if(b.id==='play')play();
-  else{const p=b.parentElement.id,v=b.dataset.v;if(p==='sess'){if(timer)stop();st.s=+v;st.d='cgi'}else if(p==='divs')st.d=v;else if(p==='evs')st.e=v;else return;const x=b.parentElement.scrollLeft;board();$(p).scrollLeft=x}});
-$('mt').addEventListener('change',e=>{if(timer)stop();meet=C.meets.find(m=>m.id===e.target.value);st.s=Math.min(...R.filter(x=>x.m===meet.id).map(x=>x.s));st.d='cgi';draw()});$('q').addEventListener('input',pick);$('who').addEventListener('change',e=>{snWho=e.target.value;season()});
-addEventListener('hashchange',()=>{draw();scrollTo(0,0)});let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;if(cur()==='season')season()}});
-// Load, then look again every minute while the page is on screen. A session under way is listed in config `schedule`, in the meet's own time zone.
-const onNow=m=>(C.schedule||[]).some(w=>{const t=new Date().toLocaleString('sv',{timeZone:w.tz}).replace(' ','T'),d=t.slice(0,10),h=t.slice(11);return m.name.toLowerCase().includes(w.match.toLowerCase())&&new Date(w.start)-new Date(m.start||0)<4.5*864e5&&(w.sessions?w.sessions.some(([a,b])=>a<=t&&t<b):d>=w.start&&d<=w.end&&h>='08'&&h<'21')});
+  timer=setInterval(()=>{if(n>=Q.length)return stop();const [r,e,t]=Q[n++];last=r.i*4+e;shown.add(last);$('fill').style.width=n/Q.length*100+'%';$('pill').textContent=`Rotation ${t+1} of 4`;
+    if(r.c==='CGI'){$('feed').hidden=false;$('feed').textContent=`${r.n}: ${f(r.v[e])} on ${EV()[e].name.toLowerCase()}, ${ord(place(r,EV()[e].key))} so far`}draw()},260);draw()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)snWho=g.dataset.go;if(e.target===$('add'))$('add').close();const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.star){const k=b.dataset.star;stars.has(k)?stars.delete(k):stars.add(k);store.set('cgi-stars',[...stars]);if(stars.has(k))snWho=k;if($('add').open)pick();else if(cur()==='following')was='';draw()}
+  else if(b.id==='more'){$('q').value='';pick();$('add').showModal()}else if(b.id==='done')$('add').close();else if(b.id==='play')play();
+  else{const p=b.parentElement.id;if(p==='evs'){st.e=b.dataset.v;board()}else if(p==='sev'){snEv=b.dataset.v;document.body.classList.add('on-enter');season();setTimeout(()=>document.body.classList.remove('on-enter'),2200)}}});
+document.addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k)e.target.open?open.add(k):open.delete(k)},true);
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='mt'){if(timer)stop();meet=C.meets.find(m=>m.id===t.value);st.d='cgi';draw()}else if(t.id==='dv'){if(timer)stop();st.d=t.value;was='';draw()}else if(t.id==='who'){snWho=t.value;was='';draw()}});
+$('q').addEventListener('input',pick);$('add').addEventListener('close',()=>{was='';draw()});
+addEventListener('hashchange',()=>{draw();scrollTo(0,0)});let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;if(C)draw()}});
+// Load, then look again every minute while the page is on screen.
 let seen='';
 const load=()=>Promise.all(['data/config.json','data/scores.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.text()}))).then(t=>{
   if(timer||t.join()===seen)return;const first=!seen;seen=t.join();const [c,r]=t.map(x=>JSON.parse(x));
   C=c;R=r.map((x,i)=>({...x,i}));G.clear();for(const x of R){const k=gk(x);G.has(k)?G.get(k).push(x):G.set(k,[x])}
-  if(first){const n=(m,k)=>R.filter(x=>x.m===m.id&&x.c==='CGI').length>k;meet=C.meets.find(m=>onNow(m)&&n(m,0))||C.meets.filter(m=>n(m,4)).at(-1)||C.meets.at(-1);st.s=Math.min(...R.filter(x=>x.m===meet.id&&x.c==='CGI').map(x=>x.s));st.d='cgi'}
-  else meet=C.meets.find(m=>m.id===meet.id)||meet;
-  draw()});
+  if(first){const n=(m,k)=>R.filter(x=>x.m===m.id&&x.c==='CGI').length>k;meet=C.meets.find(m=>onNow(m)&&n(m,0))||C.meets.filter(m=>n(m,4)).at(-1)||C.meets.at(-1);snWho=[...stars][0]||''}else meet=C.meets.find(m=>m.id===meet.id)||meet;
+  return document.fonts.load('850 40px Anybody').catch(()=>{}).then(draw)});
 setInterval(()=>{if(!document.hidden&&C)load().catch(()=>{})},6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&C)load().catch(()=>{})});
-load().catch(()=>{$('mname').textContent='Scores did not load';$('mmeta').textContent='Check your connection, then reload the page.'});
+load().catch(()=>{$('mname').textContent='Scores did not load';$('mmeta').textContent='Check your connection, then reload.'});
 }
 </script></body></html>

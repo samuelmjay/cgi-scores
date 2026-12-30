@@ -16,7 +16,7 @@ On a phone, the page installs from Share, Add to Home Screen.
 | `data/config.json` | Season, `schedule`, meet list, clubs, watch list, collection settings | Only the season, schedule, watch list and settings |
 | `data/meets/*.json`, `data/scores.json`, `data/state.json` | Collected data | No |
 | `tools/collect.py` | The collector. Python standard library only | When the source changes |
-| `index.html`, `manifest.webmanifest`, `icons/`, `fonts/` | The app. Design: Floor, chosen Dec 29, 2026. No build step, no libraries | For new features |
+| `index.html`, `manifest.webmanifest`, `icons/`, `fonts/` | The app. Type is set in Anybody, which stretches: `fit()` widens or narrows it to fill the line. No build step, no libraries | For new features |
 | `tests/fall-2026/` | Ten meets read and totalled by hand, used to prove the collector right | No |
 
 ## Start of each season (August)
@@ -24,7 +24,7 @@ On a phone, the page installs from Share, Add to Home Screen.
 1. In `data/config.json`: set `season` and `source.season_start`, update `source.watch_names` with travel meets outside Colorado, empty `meets`, and replace `schedule` with the new meet schedule.
 2. Move last season's `data/meets/*.json` and `data/state.json` to `archive/<season>/`.
 3. Re-read the MyMeetScores terms and `robots.txt`. If they now forbid this, stop.
-4. Actions tab, Collect meet scores, Run workflow. Compare five girls with the source page.
+4. Actions tab, Collect meet scores, Run workflow. Compare five gymnasts with the source page.
 
 ## Meet days
 
@@ -60,7 +60,7 @@ Colorado meets are found automatically. For any other state, add part of the mee
 
 ## Known limits
 
-- Two CGI girls with the same first name, last initial and level at one meet are told apart with an extra letter. If they only meet in some meets, their seasons could mix. The fix is to key on the source's athlete id.
+- Two CGI gymnasts with the same first name, last initial and level at one meet are told apart with an extra letter. If they only meet in some meets, their seasons could mix. The fix is to key on the source's athlete id.
 - Stars are saved on one phone or browser only.
 - State 2026, session 8: no vault or bars for five CGI Level 3 athletes. Level 2: no scores for one. Blank at the source.
 
