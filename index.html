@@ -187,7 +187,10 @@ nav a[aria-current]{background:var(--go);color:var(--dark)}
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),f=x=>x==null?'–':x.toFixed(3),uniq=a=>[...new Set(a)];
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let C,R,meet,stars=new Set(store.get('cgi-stars',[])),st={d:'cgi',e:'aa'},snEv='aa',snWho='',open=new Set,was='',choosing=false,plv=0;
-const id=r=>[r.n,r.c,r.l].join('|'),EV=()=>C.events,all=()=>[{key:'aa',name:'All-around'},...EV()];
+// One gymnast, one key. The roster says who moved up a level (`from`) and other spellings (`aka`); a first name alone matches any initial.
+const known=(n,l)=>(C.roster||[]).find(g=>(g.l===l||g.from===l)&&(g.n===n||g.aka?.includes(n)||!g.n.includes(' ')&&g.n===n.split(' ')[0]));
+const id=r=>{const g=r.c==='CGI'&&known(r.n,r.l);return [g?g.n:r.n,r.c,g?g.l:r.l].join('|')};
+const EV=()=>C.events,all=()=>[{key:'aa',name:'All-around'},...EV()];
 // ---------- scores
 const val=(r,i)=>r.v[i];
 const total=r=>{const v=EV().map((_,i)=>val(r,i)).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0):null};
@@ -199,8 +202,10 @@ const ord=n=>{n=parseInt(n);return n+(n%100>10&&n%100<14?'th':['th','st','nd','r
 // A missing event means "not posted", never zero: an all-around needs all four events before it is compared.
 const sv=(r,k)=>{const v=k==='aa'?(r.v.every(x=>x!=null)?r.v.reduce((a,b)=>a+b):null):r.v[EV().findIndex(e=>e.key===k)];return v??null},sg=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(3);
 const ours=()=>{const m=new Map;for(const r of R)if(r.c==='CGI')m.set(id(r),[...(m.get(id(r))||[]),r]);return m};
+// Has this gymnast competed at their current level?
+const going=k=>!!ours().get(k)?.some(r=>r.l===+k.split('|')[2]);
 // The whole team: everyone with scores, plus the roster of gymnasts who have not competed yet this season.
-const team=()=>{const o=ours(),m=new Map;for(const[k,h]of o)m.set(k,h.at(-1));for(const g of C.roster||[]){const x={...g,c:'CGI'};if(!m.has(id(x)))m.set(id(x),x)}return m};
+const team=()=>{const o=ours(),m=new Map;for(const[k,h]of o)m.set(k,{...h.at(-1),l:+k.split('|')[2]});for(const g of C.roster||[]){const x={...g,c:'CGI'};if(!m.has(id(x)))m.set(id(x),x)}return m};
 const onNow=m=>(C.schedule||[]).some(w=>{const t=new Date().toLocaleString('sv',{timeZone:w.tz}).replace(' ','T'),d=t.slice(0,10),h=t.slice(11);return m.name.toLowerCase().includes(w.match.toLowerCase())&&new Date(w.start)-new Date(m.start||0)<4.5*864e5&&(w.sessions?w.sessions.some(([a,b])=>a<=t&&t<b):d>=w.start&&d<=w.end&&h>='08'&&h<'21')});
 const busy=()=>onNow(meet);
 // ---------- drawings
@@ -235,10 +240,10 @@ function first(x,c){const t=day(),k=id(x),w=(C.schedule||[]).find(w=>w.end>=t&&w
   return `<article class="gym" style="--her:${c}"><div class="div">Level ${x.l}</div><div class="row"><h2 class="dis">${esc(x.n)}</h2>${m?`<b class="dis">${hr(m[0]).toLowerCase()}</b>`:''}</div>${w?`<div class="mt">${lg(w,'md')}<p><b>${esc(w.name)}</b><span>${m?dy(m[0].slice(0,10),{weekday:'long',month:'long',day:'numeric'}):span(w)}</span>${m&&two?`<button class="chg" data-pick="${esc(w.match+w.start+k)}" data-lv="${esc(w.match+w.start+x.l)}">Change session</button>`:''}</p></div>${!m&&two?slot(w,x.l,k).replace('class="slot"','class="slot in"'):''}`:'<p class="mt">No scores yet this season.</p>'}</article>`}
 function following(){const o=ours(),T=team(),F=[...stars].filter(k=>T.has(k)),el=$('v-following'),keep=el.querySelector('.deck')?.scrollLeft||0;
   if(!F.length||choosing){choosing=true;el.innerHTML=choose();return}
-  const S=F.filter(k=>o.has(k)),N=F.filter(k=>!o.has(k));
+  const S=F.filter(going),N=F.filter(k=>!going(k));
   el.innerHTML=(S.length?`<div class="deck${S.length>1?' many':''}">${S.map(k=>{const h=o.get(k),r=h.find(x=>x.m===meet.id),x=r||h.at(-1),c=hue(k);
     if(!r)return `<article class="gym" style="--her:${c}"><div class="div">Level ${x.l}</div><h2 class="fit dis name" data-max="64" style="padding-right:0"><span>${esc(x.n)}</span></h2><p class="say">No scores at ${esc(meet.short)}. Last meet: ${esc(mt(x).short)}.</p><div class="act" style="padding-bottom:20px"><a class="btn lite" href="#season" data-go="${esc(k)}">See the season</a></div></article>`;
-    const n=done(r),p=n===4?place(r,'aa'):null,g=group(r).map(total).filter(v=>v!=null),t=total(r),gap=Math.max(...g)-t,before=h.slice(0,h.indexOf(r)),am=n===4&&before.length&&before.every(y=>(sv(y,'aa')??0)<t);
+    const n=done(r),p=n===4?place(r,'aa'):null,g=group(r).map(total).filter(v=>v!=null),t=total(r),gap=Math.max(...g)-t,before=h.slice(0,h.indexOf(r)).filter(y=>y.l===r.l),am=n===4&&before.length&&before.every(y=>(sv(y,'aa')??0)<t);
     return `<article class="gym" style="--her:${c}"><div class="div">Level ${r.l}${r.d==='N/A'?'':' '+esc(r.d)}</div><h2 class="fit dis name" data-max="64"${p?'':' style="padding-right:0"'}><span>${esc(r.n)}</span></h2>${p?`<div class="pin">${ros(p,88)}</div>`:''}
     ${n?`<p class="fit dis aa" data-max="128"><span>${f(t)}</span></p>`:''}<p class="say">${!n?`<b>${busy()?'Waiting for the first score':'No scores posted'}</b>`:n<4?`<b>${busy()?`After ${n} event${n>1?'s':''}`:`${n} of 4 events posted`}</b>`:`<b>${/T/.test(p)?'Tied for ':''}${ord(p)} of ${g.length}</b><span>${gap>1e-6?gap.toFixed(3)+' from first':'Top of the division'}</span>${am?'<b class="best">Best all-around yet</b>':''}`}</p>
     ${p&&g.length>3?`<div class="field">${field(r,'aa',true)}<p aria-hidden="true"><span>${ord(g.length)}</span><span>1st</span></p></div>`:''}${flight(r)}
@@ -263,14 +268,14 @@ function board(){
 function season(){const o=ours(),T=team(),keys=[...T.keys()].filter(k=>o.has(k)||stars.has(k)).sort((a,b)=>(stars.has(b)-stars.has(a))||T.get(a).l-T.get(b).l||a.localeCompare(b)),el=$('v-season');if(!keys.includes(snWho))snWho=keys[0];
   const opts=keys.map(k=>`<option value="${esc(k)}">${esc(T.get(k).n)}, Level ${T.get(k).l}${stars.has(k)?' (following)':''}</option>`).join('');
   if(!o.has(snWho)){el.innerHTML=`<div class="sea" style="--her:${hue(snWho)};padding-bottom:22px"><label class="sel big" style="margin-top:0"><span class="fit dis" data-max="62"><span>${esc(T.get(snWho).n)}</span></span><span class="down"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></span><select id="who" aria-label="Gymnast">${opts}</select></label><p style="margin-top:18px;font-size:18px;font-weight:600">The season starts here. Scores, ribbons and progress on each event will fill in after the first meet.</p></div>`;$('who').value=snWho;return fit(el)}
-  const M=[...o.get(snWho)].sort((a,b)=>C.meets.indexOf(mt(a))-C.meets.indexOf(mt(b))),me=M[0],nm=all().find(e=>e.key===snEv).name,c=hue(snWho);
-  const P=M.map(r=>({t:mt(r).short,y:mt(r).day,v:sv(r,snEv)})).filter(p=>p.v!=null),b=P.length?P.reduce((a,p)=>p.v>a.v?p:a):null,ch=P.length>1?P.at(-1).v-P[0].v:null;
+  const M=[...o.get(snWho)].sort((a,b)=>C.meets.indexOf(mt(a))-C.meets.indexOf(mt(b))),now=M.at(-1).l,mix=M.some(r=>r.l!==now),me=M[0],nm=all().find(e=>e.key===snEv).name,c=hue(snWho);
+  const P=M.filter(r=>r.l===now).map(r=>({t:mt(r).short,y:mt(r).day,v:sv(r,snEv)})).filter(p=>p.v!=null),b=P.length?P.reduce((a,p)=>p.v>a.v?p:a):null,ch=P.length>1?P.at(-1).v-P[0].v:null;
   let H=`<div class="sea" style="--her:${c}"><label class="sel big" style="margin-top:0"><span class="fit dis" data-max="62"><span>${esc(me.n)}</span></span><span class="down"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></span><select id="who" aria-label="Gymnast">${opts}</select></label>
   <div class="seg" id="sev" role="group" aria-label="Event">${seg(snEv)}</div>${b?`<div class="sum"><span class="dis" style="font-size:66px;font-stretch:${snEv==='aa'?88:110}%">${f(b.v)}</span><p>${P.length>1?`Best ${nm.toLowerCase()}, at ${esc(b.t)}${ch?`. ${sg(ch)} since ${esc(P[0].t)}`:''}`:`${nm} at ${esc(b.t)}`}</p></div>`:`<p style="padding:18px 0">No ${nm.toLowerCase()} scores posted yet.</p>`}<svg id="chart" role="img" aria-label="${nm} by meet: ${P.map(p=>esc(p.t)+' '+f(p.v)).join(', ')}"></svg></div>`;
   const W=M.map(r=>[r,r.v.every(x=>x!=null)?r.p??place(r,'aa'):null]).filter(x=>x[1]).reverse();
   if(W.length)H+=`<h2 class="lead">Ribbons</h2><div class="rail"></div><div class="rack" tabindex="0" role="group" aria-label="All-around places, newest first">${W.map(([r,p],i)=>`<div style="--i:${i}">${ros(p,70)}<br>${esc(mt(r).short.replace(/ (Spectacular|Fall Festival)/,''))}</div>`).join('')}</div>`;
-  const top=all().map(e=>Math.max(...M.map(r=>sv(r,e.key)??0)));
-  H+=`<h2 class="lead">Every Meet</h2><div class="paper" style="--her:${c}"><table><thead><tr><th scope="col" style="width:31%"></th>${EV().map(e=>`<th scope="col">${ico(e.key)}${e.name}</th>`).join('')}<th scope="col">${ico('aa')}All</th></tr></thead><tbody>${[...M].reverse().map(r=>`<tr><th scope="row">${esc(mt(r).short.replace(/ (Spectacular|Fall Festival)/,''))}<small>${esc(mt(r).day)}</small></th>${[...EV(),{key:'aa'}].map((e,i)=>{const v=sv(r,e.key);return `<td class="${v!=null&&M.length>1&&v===top[(i+1)%5]?'hi':''}"><span>${f(v)}</span></td>`}).join('')}</tr>`).join('')}</tbody></table></div><p style="margin-top:10px;font-size:15px">The best score on each event is in color. A dash means no score was posted, and those meets are left out of comparisons.</p>`;
+  const top=all().map(e=>Math.max(...M.filter(r=>r.l===now).map(r=>sv(r,e.key)??0)));
+  H+=`<h2 class="lead">Every Meet</h2><div class="paper" style="--her:${c}"><table><thead><tr><th scope="col" style="width:31%"></th>${EV().map(e=>`<th scope="col">${ico(e.key)}${e.name}</th>`).join('')}<th scope="col">${ico('aa')}All</th></tr></thead><tbody>${[...M].reverse().map(r=>`<tr><th scope="row">${esc(mt(r).short.replace(/ (Spectacular|Fall Festival)/,''))}<small>${esc(mt(r).day)}${mix?`, L${r.l}`:''}</small></th>${[...EV(),{key:'aa'}].map((e,i)=>{const v=sv(r,e.key);return `<td class="${v!=null&&P.length>1&&r.l===now&&v===top[(i+1)%5]?'hi':''}"><span>${f(v)}</span></td>`}).join('')}</tr>`).join('')}</tbody></table></div><p style="margin-top:10px;font-size:15px">${mix?`L is the level. The chart and the colors cover Level ${now} only. `:''}The best score on each event is in color. A dash means no score was posted, and those meets are left out of comparisons.</p>`;
   const r=[...M].reverse().find(x=>mt(x).full&&x.v.some(v=>v!=null)&&group(x).length>3);
   if(r){const who=esc(r.n.split(' ')[0]);H+=`<h2 class="lead">In the Division</h2><p>How ${who}’s scores at ${esc(mt(r).short)} compare with everyone in Level ${r.l}${r.d==='N/A'?'':' '+esc(r.d)}.</p><ul class="key" style="--her:${c}"><li><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 5v16" stroke="#fff" stroke-opacity=".6" stroke-width="3"/></svg>Each line is one athlete’s score.</li><li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#fff"/><circle cx="13" cy="13" r="8.500" fill="var(--her)"/></svg>The dot is ${who}. Farther right is a higher score.</li></ul><div class="paper" style="--her:${c}">${EV().map((e,i)=>{if(r.v[i]==null)return '';const a=group(r).map(x=>x.v[i]).filter(x=>x!=null),p=String(place(r,e.key));return `<div class="dv"><div class="h">${ico(e.key)}<span>${e.name}, ${/T/.test(p)?'tied for ':''}${ord(p)} of ${a.length}</span><b class="dis">${f(r.v[i])}</b></div>${field(r,e.key)}<p><span>Lowest ${f(Math.min(...a))}</span><span>Highest ${f(Math.max(...a))}</span></p></div>`}).join('')}</div>`}
   el.innerHTML=H;$('who').value=snWho;fit(el);
@@ -306,7 +311,7 @@ function next(){const t=day(),L=(C.schedule||[]).filter(w=>w.end>=t),mineL=lvls(
 function ticket(){const t=day(),w=(C.schedule||[]).find(w=>w.end>=t);if(!w)return '';const m=lvls().map(l=>[l,mine(w,l)]).filter(x=>x[1])[0];return `<a class="tick" href="#schedule">${w.logo?`<span class="tile">${lg(w)}</span>`:''}<span class="d"${w.logo?' hidden':''}>${dy((m?m[1][0]:w.start).slice(0,10),{month:'short'})}<b class="dis">${dy((m?m[1][0]:w.start).slice(0,10),{day:'numeric'})}</b></span><span><strong>${esc(w.name)}</strong><span>${m?`Level ${m[0]}, ${dy(m[1][0].slice(0,10),{weekday:'short',month:'short',day:'numeric'})}, ${hr(m[1][0]).toLowerCase()}`:`${span(w)}. Times, tickets and parking`}</span></span><span class="down"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></span></a>`}
 // ---------- shell
 const views=['following','live','season','schedule'],cur=()=>{const h=location.hash.slice(1);return views.includes(h)?h:'following'};
-function draw(){const v=cur(),on=onNow(meet),o=ours(),gen=v==='season'||v==='schedule'||v==='following'&&(choosing||![...stars].some(k=>o.has(k)));entering=v+meet.id!==was;was=v+meet.id;views.forEach(x=>$('v-'+x).hidden=x!==v);
+function draw(){const v=cur(),on=onNow(meet),gen=v==='season'||v==='schedule'||v==='following'&&(choosing||![...stars].some(going));entering=v+meet.id!==was;was=v+meet.id;views.forEach(x=>$('v-'+x).hidden=x!==v);
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('mname').textContent=gen?'CGI Meet Scores':v==='live'?meet.dates:meet.short;$('mmeta').textContent=gen?`Season ${C.season}`:v==='live'?meet.place:meet.dates;
   $('pill').hidden=gen;$('pill').className='pill'+(on?' on':'');$('pill').textContent=on?(C.updated_at?'Live, '+new Date(C.updated_at).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'Live'):'Final';
@@ -325,7 +330,10 @@ addEventListener('hashchange',()=>{choosing=false;draw();scrollTo(0,0)});let rw=
 let seen='';
 const load=()=>Promise.all(['data/config.json','data/scores.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.text()}))).then(t=>{
   if(t.join()===seen)return;const first=!seen;seen=t.join();const [c,r]=t.map(x=>JSON.parse(x));
-  C=c;R=r.map((x,i)=>({...x,i}));G.clear();for(const x of R){const k=gk(x);G.has(k)?G.get(k).push(x):G.set(k,[x])}
+  C=c;R=r.map((x,i)=>({...x,i}));for(const x of R){const g=x.c==='CGI'&&known(x.n,x.l);if(g)x.n=g.n}
+  // Follows saved under an earlier level or spelling move to the current one.
+  const up=k=>{const[n,c,l]=k.split('|');return id({n,c,l:+l})},was0=[...stars],now0=uniq(was0.map(up));if(now0.join()!==was0.join()){for(const k of was0)if(hues[k]!=null)hues[up(k)]??=hues[k];stars=new Set(now0);store.set('cgi-stars',now0);store.set('cgi-colors',hues)}
+  G.clear();for(const x of R){const k=gk(x);G.has(k)?G.get(k).push(x):G.set(k,[x])}
   if(first){const n=(m,k)=>R.filter(x=>x.m===m.id&&x.c==='CGI').length>k;meet=C.meets.find(m=>onNow(m)&&n(m,0))||C.meets.filter(m=>n(m,4)).at(-1)||C.meets.at(-1);snWho=[...stars][0]||''}else meet=C.meets.find(m=>m.id===meet.id)||meet;
   return document.fonts.load('850 40px Anybody').catch(()=>{}).then(draw)});
 setInterval(()=>{if(!document.hidden&&C)load().catch(()=>{})},6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&C)load().catch(()=>{})});

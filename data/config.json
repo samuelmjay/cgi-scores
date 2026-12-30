@@ -593,6 +593,101 @@
   "updated_at": "2026-12-30T01:52:20+00:00",
   "roster": [
     {
+      "n": "Addie T.",
+      "l": 6,
+      "from": 5
+    },
+    {
+      "n": "Brooke",
+      "l": 6
+    },
+    {
+      "n": "Ellie H.",
+      "l": 6,
+      "from": 5
+    },
+    {
+      "n": "Emma H.",
+      "l": 6
+    },
+    {
+      "n": "Grace M.",
+      "l": 6
+    },
+    {
+      "n": "Iris L.",
+      "l": 6
+    },
+    {
+      "n": "Jasmine C.",
+      "l": 6
+    },
+    {
+      "n": "Kihana H.",
+      "l": 6
+    },
+    {
+      "n": "Lilly M.",
+      "l": 6,
+      "aka": [
+        "Lillian M."
+      ]
+    },
+    {
+      "n": "Melissa B.",
+      "l": 6
+    },
+    {
+      "n": "Olivia B.",
+      "l": 6,
+      "from": 5
+    },
+    {
+      "n": "Sophia W.",
+      "l": 6
+    },
+    {
+      "n": "Taylor Y.",
+      "l": 6
+    },
+    {
+      "n": "Bela D.",
+      "l": 7
+    },
+    {
+      "n": "Charlee E.",
+      "l": 7
+    },
+    {
+      "n": "Ila W.",
+      "l": 7
+    },
+    {
+      "n": "Julia H.",
+      "l": 7
+    },
+    {
+      "n": "Katelyn W.",
+      "l": 7
+    },
+    {
+      "n": "Lexi O.",
+      "l": 7,
+      "from": 5
+    },
+    {
+      "n": "Madilynn W.",
+      "l": 7
+    },
+    {
+      "n": "Reese C.",
+      "l": 7
+    },
+    {
+      "n": "Vivienne C.",
+      "l": 7
+    },
+    {
       "n": "Alayah H.",
       "l": 8
     },
@@ -651,6 +746,102 @@
     {
       "n": "Ruby W.",
       "l": 8
+    },
+    {
+      "n": "Annie",
+      "l": 9
+    },
+    {
+      "n": "Ashlyn C.",
+      "l": 9
+    },
+    {
+      "n": "Briana O.",
+      "l": 9
+    },
+    {
+      "n": "Cadence M.",
+      "l": 9
+    },
+    {
+      "n": "Celeste T.",
+      "l": 9
+    },
+    {
+      "n": "Hannah K.",
+      "l": 9
+    },
+    {
+      "n": "Harper E.",
+      "l": 9
+    },
+    {
+      "n": "Jade A.",
+      "l": 9
+    },
+    {
+      "n": "Jailah G.",
+      "l": 9
+    },
+    {
+      "n": "Jessica L.",
+      "l": 9
+    },
+    {
+      "n": "Jocelynn W.",
+      "l": 9
+    },
+    {
+      "n": "Katie H.",
+      "l": 9
+    },
+    {
+      "n": "Lia C.",
+      "l": 9
+    },
+    {
+      "n": "Mia H.",
+      "l": 9
+    },
+    {
+      "n": "Sasha N.",
+      "l": 9
+    },
+    {
+      "n": "Victoria B.",
+      "l": 9
+    },
+    {
+      "n": "Callie C.",
+      "l": 10
+    },
+    {
+      "n": "Cecilia S.",
+      "l": 10
+    },
+    {
+      "n": "Kahler G.",
+      "l": 10
+    },
+    {
+      "n": "Leah D.",
+      "l": 10
+    },
+    {
+      "n": "Melia S.",
+      "l": 10
+    },
+    {
+      "n": "Olivia B.",
+      "l": 10
+    },
+    {
+      "n": "Sophia D.",
+      "l": 10
+    },
+    {
+      "n": "Sydney P.",
+      "l": 10
     }
   ]
 }
