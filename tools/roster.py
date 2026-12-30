@@ -46,7 +46,7 @@ def main(names, start, end, pages=10):
             d = c.day(m['date'])
         except (ValueError, KeyError):
             continue
-        if a <= d <= b and m.get('gymnasts') and m.get('state') in src['states']:
+        if a <= d <= b and m.get('gymnasts') and m.get('state') in src['states'] and not re.search('xcel|platinum|diamond|sapphire', m['name'], re.I):
             todo.append(m)
     first = lambda m: 0 if re.search('winterfest', m['name'], re.I) else 1 if re.search('state', m['name'], re.I) else 2
     todo.sort(key=lambda m: (first(m), -int(m['gymnasts'])))
