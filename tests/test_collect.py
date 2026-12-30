@@ -39,6 +39,8 @@ class Collect(unittest.TestCase):
         got = c.candidates([m(1, 'CO', 'Jan 8, 2027'), m(2, 'TX', 'Jan 8, 2027'), m(3, 'GA', 'Jan 7, 2027', name='Courtney Kupets Pink'),
                             m(4, 'CO', 'Jan 20, 2027'), m(5, 'CO', 'Jan 8, 2027', 0), m(6, 'CO', 'Oct 8, 2025')], cfg, {'meets': {}}, dt.date(2027, 1, 11))
         self.assertEqual([x['id'] for x in got], [1, 3])
+        cfg['source']['skip_ids'] = [1]
+        self.assertEqual(c.candidates([m(1, 'CO', 'Jan 8, 2027')], cfg, {'meets': {}}, dt.date(2027, 1, 11)), [])
 
     def test_live_windows_use_the_meets_own_time_zone(self):
         cfg = {'schedule': [{'match': 'Kupets', 'tz': 'America/New_York', 'start': '2027-03-05', 'end': '2027-03-07', 'sessions': [['2027-03-05T08:00', '2027-03-05T12:00']]}]}

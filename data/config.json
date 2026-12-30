@@ -35,19 +35,6 @@
   ],
   "meets": [
     {
-      "id": "2026-cgi-mobility-meet-98026",
-      "name": "2026 CGI Mobility meet",
-      "short": "CGI Mobility meet",
-      "day": "Aug 26",
-      "dates": "Aug 26–27, 2026",
-      "place": "Aurora, CO",
-      "source": "MyMeetScores",
-      "url": "https://mymeetscores.com/meet-results.php?id=98026",
-      "source_id": 98026,
-      "start": "2026-08-26",
-      "full": true
-    },
-    {
       "id": "autumn-gold-2026",
       "name": "2026 Autumn Gold Invitational",
       "short": "Autumn Gold",
@@ -227,7 +214,10 @@
     "recheck_days": 14,
     "max_pages_per_run": 12,
     "seconds_between_pages": 10,
-    "hide": []
+    "hide": [],
+    "skip_ids": [
+      98026
+    ]
   },
   "updated": "2026-12-29",
   "schedule": [

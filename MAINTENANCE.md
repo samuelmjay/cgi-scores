@@ -32,6 +32,10 @@ Each entry in `schedule` has `match` (words in the meet's name at MyMeetScores),
 
 A run that sees a session within 14 hours starts the next run, and so on until the last session ends. To stop it, cancel the run in the Actions tab.
 
+## Leaving a meet out
+
+Add its MyMeetScores id to `source.skip_ids` and take it out of `meets`. The August 2026 CGI mobility meet is left out this way.
+
 ## Leaving a child out
 
 Put her athlete id from the source in `source.hide` in `data/config.json`, then run the collector with "Re-read every meet" ticked.
