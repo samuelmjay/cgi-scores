@@ -2,10 +2,9 @@ name: Find gymnasts from last season
 on:
   workflow_dispatch:
     inputs:
-      names: {description: "First names, separated by commas", required: true}
-      level: {description: "Level this season", required: true}
+      names: {description: "Levels and first names, as in 8: Ann, Bea C; 9: Cy", required: true}
       start: {description: "Look from this date", required: true, default: "2026-01-01"}
-      end: {description: "To this date", required: true, default: "2026-07-31"}
+      end: {description: "To this date", required: true, default: "2026-12-31"}
 permissions:
   contents: read
 concurrency: collect
@@ -18,7 +17,6 @@ jobs:
       - name: Find
         env:
           NAMES: ${{ inputs.names }}
-          LEVEL: ${{ inputs.level }}
           START: ${{ inputs.start }}
           END: ${{ inputs.end }}
-        run: python3 tools/roster.py "$NAMES" "$LEVEL" "$START" "$END"
+        run: python3 tools/roster.py "$NAMES" "$START" "$END"

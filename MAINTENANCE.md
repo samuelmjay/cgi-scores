@@ -38,7 +38,7 @@ A run that sees a session within 14 hours starts the next run, and so on until t
 
 ## Following gymnasts before their first meet
 
-`roster` in `data/config.json` lists first name, last initial and level. To check last initials, run the workflow "Find gymnasts from last season" with a list of first names. Keep it alphabetical, and never note a session. Once a gymnast has scores, the roster entry is ignored.
+`roster` in `data/config.json` lists first name, last initial and level. To check last initials, run the workflow "Find gymnasts from last season" with the levels and first names, as in `8: Ann, Bea C; 9: Cy`. Keep it alphabetical, and never note a session. Once a gymnast has scores, the roster entry is ignored.
 
 ## Leaving a meet out
 

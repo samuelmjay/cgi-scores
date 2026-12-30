@@ -1,18 +1,42 @@
 #!/usr/bin/env python3
-"""Find CGI gymnasts by first name in last season's results, so families can follow them before their first meet.
+"""Find CGI gymnasts by first name in past results, so families can follow them before their first meet.
 
-  python3 tools/roster.py "Ann, Bea, Cy" 8 2026-01-01 2026-07-31
+  python3 tools/roster.py "8: Ann, Bea C; 9: Cy" 2026-01-01 2026-12-31
 
-Prints first name, last initial and last season's levels only. Nothing is saved: add the right ones to `roster` in data/config.json.
+Give the last initial where it is known. Prints first name, last initial and the levels seen, only for the names asked
+about and near spellings. Nothing is saved: add the right ones to `roster` in data/config.json.
 """
-import datetime as dt, re, sys, unicodedata
+import datetime as dt, difflib, re, sys, unicodedata
 import collect as c
 
 plain = lambda s: unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower().replace("'", '')
 
 
-def main(names, level, start, end, pages=9):
-    want = [n.strip() for n in names.split(',') if n.strip()]
+def asked(text):
+    """'8: Ann, Bea C' -> [(8, 'Ann', ''), (8, 'Bea', 'C')]"""
+    out = []
+    for part in text.split(';'):
+        level, _, names = part.partition(':')
+        for n in filter(None, (x.strip(' .') for x in names.split(','))):
+            first, _, last = n.partition(' ')
+            out.append((int(level), first, last.strip(' .')))
+    return out
+
+
+def look(level, first, last, seen):
+    """Same first name at a level close by, then near spellings with the same initial."""
+    near = {str(level + k) for k in (-2, -1, 0, 1)}
+    f = lambda g: plain(g['n'].split()[0])
+    initial = lambda g: not last or plain(g['n'].split()[-1])[:1] == plain(last)[:1]
+    hit = [g for g in seen if (f(g) == plain(first) or len(first) == 1 and f(g).startswith(plain(first))) and g['l'] & near]
+    if hit:
+        return 'same' if any(initial(g) for g in hit) else 'other initial', [g for g in hit if initial(g)] or hit
+    like = [g for g in seen if last and initial(g) and g['l'] & near and difflib.SequenceMatcher(None, f(g), plain(first)).ratio() >= .6]
+    return ('near spelling', like) if like else ('not found', [])
+
+
+def main(names, start, end, pages=10):
+    want = asked(names)
     src = c.load(c.CONFIG)['source']
     site = c.Site(src)
     a, b = (dt.date.fromisoformat(x) for x in (start, end))
@@ -39,13 +63,10 @@ def main(names, level, start, end, pages=9):
             g = seen.setdefault(r['gymnast_id'], {'n': c.display(r['name']), 'l': set()})
             g['l'].add(str(r['level']).strip())
     print(len(seen), 'CGI gymnasts seen')
-    near = {str(int(level) + k) for k in (-2, -1, 0, 1)}
-    for w in want:
-        hit = [g for g in seen.values() if plain(g['n'].split()[0]) == plain(w) or len(w) == 1 and plain(g['n']).startswith(plain(w))]
-        close = [g for g in hit if g['l'] & near] or hit
-        print(f'{w}:', '; '.join(f'{g["n"]} (Level {", ".join(sorted(g["l"]))})' for g in close) or 'NOT FOUND')
-    print(f'Others at Levels {int(level) - 1} and {level}:', ', '.join(sorted(g['n'] for g in seen.values() if g['l'] & {str(int(level) - 1), level} and not any(plain(g['n'].split()[0]) == plain(w) for w in want))))
+    for level, first, last in want:
+        how, hit = look(level, first, last, seen.values())
+        print(f'{level} {first} {last}'.strip() + f': {how}', '; '.join(f'{g["n"]} (Level {", ".join(sorted(g["l"]))})' for g in hit))
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:4])
