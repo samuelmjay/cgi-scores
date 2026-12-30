@@ -32,7 +32,10 @@ def look(level, first, last, seen):
     if hit:
         return 'same' if any(initial(g) for g in hit) else 'other initial', [g for g in hit if initial(g)] or hit
     like = [g for g in seen if last and initial(g) and g['l'] & near and difflib.SequenceMatcher(None, f(g), plain(first)).ratio() >= .6]
-    return ('near spelling', like) if like else ('not found', [])
+    if like:
+        return 'near spelling', like
+    far = [g for g in seen if f(g) == plain(first) and initial(g)]
+    return ('other level', far) if far else ('not found', [])
 
 
 def main(names, start, end, pages=10):
