@@ -1,0 +1,24 @@
+name: Find gymnasts from last season
+on:
+  workflow_dispatch:
+    inputs:
+      names: {description: "First names, separated by commas", required: true}
+      level: {description: "Level this season", required: true}
+      start: {description: "Look from this date", required: true, default: "2026-01-01"}
+      end: {description: "To this date", required: true, default: "2026-07-31"}
+permissions:
+  contents: read
+concurrency: collect
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find
+        env:
+          NAMES: ${{ inputs.names }}
+          LEVEL: ${{ inputs.level }}
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+        run: python3 tools/roster.py "$NAMES" "$LEVEL" "$START" "$END"
