@@ -153,19 +153,6 @@
       "day": "Nov 20",
       "source_id": 98530,
       "full": true
-    },
-    {
-      "id": "2026-cgi-mobility-meet-for-2027-season-98992",
-      "name": "2026 CGI Mobility meet for 2027 Season",
-      "short": "CGI Mobility Meet",
-      "day": "Dec 9",
-      "dates": "Dec 9–13, 2026",
-      "place": "Aurora, CO",
-      "source": "MyMeetScores",
-      "url": "https://mymeetscores.com/meet-results.php?id=98992",
-      "source_id": 98992,
-      "start": "2026-12-09",
-      "full": true
     }
   ],
   "clubs": {
@@ -216,7 +203,11 @@
     "seconds_between_pages": 10,
     "hide": [],
     "skip_ids": [
-      98026
+      98026,
+      98992
+    ],
+    "skip_names": [
+      "mobility meet"
     ]
   },
   "updated": "2026-12-29",
@@ -701,6 +692,10 @@
     },
     {
       "n": "Ava W.",
+      "l": 8
+    },
+    {
+      "n": "B B.",
       "l": 8
     },
     {

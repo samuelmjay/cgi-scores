@@ -42,7 +42,7 @@ A run that sees a session within 14 hours starts the next run, and so on until t
 
 ## Leaving a meet out
 
-Add its MyMeetScores id to `source.skip_ids` and take it out of `meets`. The August 2026 CGI mobility meet is left out this way.
+Add its MyMeetScores id to `source.skip_ids` and take it out of `meets`. The August and December 2026 CGI mobility meets are left out this way. `source.skip_names` leaves out any meet whose name has those words, so a new mobility meet stays out too.
 
 ## Leaving a child out
 

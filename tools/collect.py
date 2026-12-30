@@ -143,7 +143,8 @@ def candidates(listing, cfg, state, today):
     src, known = cfg['source'], {m['source_id'] for m in cfg['meets']}
     out = []
     for m in listing:
-        if m['id'] in src.get('skip_ids', ()):     # left out on purpose
+        if m['id'] in src.get('skip_ids', ()) or any(w.lower() in clean(m.get('name')).lower() for w in src.get('skip_names', ())):
+            # left out on purpose
             continue
         try:
             a, b = day(m['date']), day(m.get('endDate') or m['date'])
